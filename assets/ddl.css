@@ -699,3 +699,30 @@ body.dl .pl-page.dl-v3, body.dl[data-calculator] .pl-page.dl-v3, body.dl .pl-pag
   #cal-table th, #cal-table td { padding: 3pt 6pt; border-bottom: 0.5pt solid #999; background: none !important; }
   .pl-table-scroll { overflow: visible; }
 }
+
+/* Reading grid with contents */
+.dl-readgrid { display: grid; grid-template-columns: 216px minmax(0, 680px); gap: 48px; justify-content: center; width: min(944px, 100% - 2 * var(--dl-gut)); margin: 0 auto; }
+.dl .dl-readgrid > .pl-legal { width: auto; max-width: none; margin: 32px 0 72px; }
+.dl .pl-page:not(.dl-v3) > .dl-readgrid > .pl-legal { margin-top: 0; }
+.dl-toc { margin-top: 40px; font-size: 15px; line-height: 21px; }
+.dl-toc details { position: sticky; top: 24px; }
+.dl-toc summary { list-style: none; font-size: 13px; line-height: 18px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--slate); margin-bottom: 10px; cursor: default; }
+.dl-toc summary::-webkit-details-marker { display: none; }
+.dl-toc ol { list-style: none; margin: 0; padding: 0; border-left: 2px solid var(--mist); }
+.dl .dl-toc a { display: block; padding: 7px 0 7px 14px; color: var(--slate); text-decoration: none; }
+.dl .dl-toc a:hover { color: var(--berry); }
+@media (max-width: 1119px) {
+  .dl-readgrid { display: block; width: min(680px, 100% - 2 * var(--dl-gut)); }
+  .dl-toc { margin: 20px 0 0; }
+  .dl-toc details { position: static; border: 1px solid var(--mist); border-radius: 12px; padding: 0 16px; }
+  .dl-toc summary { display: flex; align-items: center; min-height: 48px; margin: 0; cursor: pointer; }
+  .dl-toc summary::after { content: "+"; margin-left: auto; font-size: 22px; font-weight: 400; color: var(--berry); }
+  .dl-toc details[open] summary::after { content: "\2212"; }
+  .dl-toc ol { margin-bottom: 12px; }
+  .dl .dl-toc a { padding: 10px 0 10px 14px; }
+}
+.dl .pl-page:not(.dl-v3):not(.pl-hub) { padding-left: 0; padding-right: 0; }
+.dl .pl-page:not(.dl-v3):not(.pl-hub) > .pl-legal { width: min(680px, 100% - 2 * var(--dl-gut)); }
+@media print { .dl-toc { display: none; } }
+.dl .pl-page:not(.pl-hub) .dl-readgrid > .pl-legal > h1 { font-size: 56px; line-height: 58px; letter-spacing: -0.025em; margin-bottom: 16px; }
+@media (max-width: 1023px) { .dl .pl-page:not(.pl-hub) .dl-readgrid > .pl-legal > h1 { font-size: 36px; line-height: 39px; } }

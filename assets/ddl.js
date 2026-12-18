@@ -11,3 +11,9 @@
     menus.forEach(function (m) { if (m.open) { m.open = false; var s = m.querySelector('summary'); if (s) s.focus(); } });
   });
 })();
+/* Contents list: open beside the text on wide screens, collapsed above it on narrow ones. */
+(function () {
+  var d = document.querySelector('.dl-toc details');
+  if (!d || !window.matchMedia) return;
+  if (window.matchMedia('(max-width: 1119px)').matches) d.open = false;
+})();
