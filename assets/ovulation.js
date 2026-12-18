@@ -31,6 +31,41 @@
     return PL.diffDays(date, lmp) + 1;
   }
 
+  /* Month grid for the result: the same dates as the text above, laid out
+     on a calendar. Each marked day also carries its meaning as text. */
+  var MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  function sameDay(a, b) { return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
+  function renderCal(lmp, nextPeriod, fStart, fEnd, ov) {
+    var box = document.getElementById('ov-cal');
+    if (!box) return;
+    box.textContent = '';
+    var m = new Date(lmp.getFullYear(), lmp.getMonth(), 1);
+    var last = new Date(nextPeriod.getFullYear(), nextPeriod.getMonth(), 1);
+    while (m <= last) {
+      var t = document.createElement('table'); t.className = 'dl-ovcal-month';
+      var cap = document.createElement('caption'); cap.textContent = MONTHS[m.getMonth()] + ' ' + m.getFullYear(); t.appendChild(cap);
+      var hr = document.createElement('tr');
+      ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].forEach(function (d) { var th = document.createElement('th'); th.scope = 'col'; th.textContent = d; hr.appendChild(th); });
+      var thead = document.createElement('thead'); thead.appendChild(hr); t.appendChild(thead);
+      var tb = document.createElement('tbody'), tr = document.createElement('tr');
+      var lead = (m.getDay() + 6) % 7, days = new Date(m.getFullYear(), m.getMonth() + 1, 0).getDate();
+      for (var i = 0; i < lead; i++) tr.appendChild(document.createElement('td'));
+      for (var d = 1; d <= days; d++) {
+        var day = new Date(m.getFullYear(), m.getMonth(), d), td = document.createElement('td'), label = '';
+        td.textContent = d;
+        if (sameDay(day, ov)) { td.className = 'is-ov'; label = 'estimated ovulation'; }
+        else if (day >= fStart && day <= fEnd) { td.className = 'is-fertile'; label = 'estimated fertile window'; }
+        else if (sameDay(day, lmp)) { td.className = 'is-period'; label = 'period start'; }
+        else if (sameDay(day, nextPeriod)) { td.className = 'is-next'; label = 'next period'; }
+        if (label) { var sr = document.createElement('span'); sr.className = 'dl-sr'; sr.textContent = ', ' + label; td.appendChild(sr); }
+        tr.appendChild(td);
+        if ((lead + d) % 7 === 0 && d < days) { tb.appendChild(tr); tr = document.createElement('tr'); }
+      }
+      tb.appendChild(tr); t.appendChild(tb); box.appendChild(t);
+      m = new Date(m.getFullYear(), m.getMonth() + 1, 1);
+    }
+  }
+
   function hideResultBlocks() {
     if (result) result.classList.add('hidden');
     if (visual) visual.classList.add('hidden');
@@ -226,6 +261,7 @@
     }
     if (statWindow) statWindow.textContent = PL.shortDate(fertileStart) + ' – ' + PL.shortDate(fertileEnd);
     if (statPeak) statPeak.textContent = PL.shortDate(ovulation);
+    renderCal(lmp, PL.addDays(lmp, cycle), fertileStart, fertileEnd, ovulation);
 
     /* Result delight (2026-07-04): fertile-window status badge.
        Computed locally; nothing user-derived leaves the browser. */

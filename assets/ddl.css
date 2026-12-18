@@ -768,3 +768,29 @@ body.dl .pl-page:not(.dl-v3):not(.pl-hub) { max-width: none; }
 .dl-method { max-width: var(--dl-read); margin: 48px auto 0; padding-top: 8px; border-top: 1px solid var(--mist); scroll-margin-top: 16px; }
 .dl-method ul { padding-left: 20px; } .dl-method li { margin-bottom: 8px; font-size: 17px; line-height: 27px; }
 .dl-method-sources { font-size: 15px; line-height: 23px; } .dl-method-sources li { font-size: 15px; line-height: 23px; }
+
+/* Ovulation calendar grid */
+.dl-ovcal { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; margin: 20px 0 8px; }
+.dl-ovcal-month { width: 100%; border-collapse: separate; border-spacing: 3px; background: var(--paper); border-radius: 14px; padding: 10px; table-layout: fixed; }
+.dl-ovcal-month caption { font-weight: 700; font-size: 16px; padding: 0 0 6px; text-align: left; color: var(--forest); }
+.dl-ovcal-month th { font-size: 12px; font-weight: 600; color: var(--slate); padding: 2px 0; text-align: center; }
+.dl-ovcal-month td { text-align: center; font-size: 15px; line-height: 34px; height: 34px; border-radius: 8px; font-variant-numeric: tabular-nums; color: var(--forest); }
+.dl-ovcal-month td.is-fertile { background: repeating-linear-gradient(135deg, var(--mint) 0 6px, #BFE0CF 6px 9px); font-weight: 700; }
+.dl-ovcal-month td.is-ov { background: var(--mint); box-shadow: inset 0 0 0 3px var(--teal); font-weight: 700; }
+.dl-ovcal-month td.is-period { background: var(--berry); color: #fff; font-weight: 700; }
+.dl-ovcal-month td.is-next { box-shadow: inset 0 0 0 2px var(--berry); font-weight: 700; }
+.dl-ovcal-key { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; font-size: 14px; line-height: 20px; margin: 0 0 16px; color: var(--forest); }
+.dl-ovcal-key span { display: inline-block; width: 16px; height: 16px; border-radius: 4px; margin-right: -10px; vertical-align: middle; }
+.dl-ovcal-key .k-period { background: var(--berry); } .dl-ovcal-key .k-fertile { background: repeating-linear-gradient(135deg, var(--mint) 0 6px, #BFE0CF 6px 9px); }
+.dl-ovcal-key .k-ov { background: var(--mint); box-shadow: inset 0 0 0 3px var(--teal); } .dl-ovcal-key .k-next { box-shadow: inset 0 0 0 2px var(--berry); }
+/* Article worked comparison */
+.dl-compare { background: var(--mint); border-radius: 18px; padding: 24px; margin: 8px 0 32px; color: var(--forest); }
+.dl .pl-legal .dl-compare-cap { font-size: 15px; line-height: 22px; margin: 0 0 12px; }
+.dl-compare dl { margin: 0 0 16px; display: grid; gap: 0; }
+.dl-compare dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 16px; padding: 12px 0; border-top: 1px solid var(--forest); }
+.dl-compare dt { font-weight: 700; font-size: 16px; line-height: 23px; }
+.dl-compare dd { margin: 0; font-size: 17px; line-height: 25px; font-variant-numeric: tabular-nums; }
+.dl-compare dd span { display: block; font-size: 14px; line-height: 20px; color: var(--slate); }
+.dl-compare .dl-compare-total dd { font-family: var(--dl-display); font-weight: 600; font-size: 26px; line-height: 30px; }
+.dl .dl-compare a.dl-btn { color: #fff; margin: 0; text-decoration: none; }
+@media (max-width: 479px) { .dl-compare { padding: 16px; } .dl-compare dl > div { grid-template-columns: 1fr; } }
