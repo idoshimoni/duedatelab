@@ -73,7 +73,7 @@ def url_path(rel):
 
 HEAD_ASSETS = ('<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
                '\n<link rel="stylesheet" href="/assets/styles.css?v=38">'
-               '\n<link rel="stylesheet" href="/assets/ddl.css?v=6">')
+               '\n<link rel="stylesheet" href="/assets/ddl.css?v=7">')
 
 
 def apply_chrome(rel, html):
@@ -112,7 +112,7 @@ def apply_chrome(rel, html):
     if 'id="main"' not in html:
         html = re.sub(r"<main\b", '<main id="main"', html, count=1)
     if "/assets/ddl.js" not in html:
-        html = html.replace("</body>", '<script src="/assets/ddl.js?v=2" defer></script>\n</body>', 1)
+        html = html.replace("</body>", '<script src="/assets/ddl.js?v=3" defer></script>\n</body>', 1)
     return html, True
 
 

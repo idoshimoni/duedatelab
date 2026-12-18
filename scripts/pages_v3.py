@@ -51,8 +51,8 @@ FOOT = '''
 <!-- ddl:footer --><!-- /ddl:footer -->
 <script src="/assets/app.js?v=22"></script>
 <script src="/assets/pregnancy-core.js?v=1"></script>
-<script src="/assets/calendar.js?v=1"></script>
-<script src="/assets/ddl.js?v=2" defer></script>
+<script src="/assets/calendar.js?v=2"></script>
+<script src="/assets/ddl.js?v=3" defer></script>
 </body>
 </html>
 '''
@@ -68,16 +68,16 @@ def stage_label(w):
 def tri(w): return 1 if w < 14 else 2 if w < 28 else 3
 
 # ---------- Calendar ----------
-rows = "".join('<tr data-week="%d"><th scope="row">Week %d</th><td>Trimester %d%s</td><td>%s</td><td class="cal-dates"></td></tr>' % (
+rows = "".join('<tr data-week="%d"><th scope="row">Week %d</th><td class="cal-meta">Trimester %d%s</td><td class="cal-size">%s</td><td class="cal-dates"></td></tr>' % (
     w, w, tri(w), (" · " + stage_label(w)) if stage_label(w) else "", NOTES[str(w)][0].capitalize() if str(w) in NOTES else "", ) for w in range(1, 43))
-calendar = head("/pregnancy/calendar/", "Pregnancy Calendar: Your 40 Weeks With Dates",
+calendar = head("/pregnancy/calendar/", "Pregnancy Calendar: Every Week With Dates",
     "Turn a due date into a week-by-week pregnancy calendar with real dates. Print it, or add the key dates to your own calendar. Runs on your device.",
     "Pregnancy Calendar", [("Home", "/"), ("Pregnancy", "/pregnancy/"), ("Pregnancy Calendar", "/pregnancy/calendar/")]) + '''
 <main id="main" class="pl-page dl-v3">
 <section class="dl-stage dl-calcstage"><div class="dl-wrap dl-calc">
 <div class="dl-card">
   <h1 class="dl-h1">Pregnancy calendar</h1>
-  <p class="dl-lede">Enter a due date to put real dates on all 40 weeks.</p>
+  <p class="dl-lede">Enter a due date to put real dates on every week.</p>
   <form id="cal-form" method="dialog" novalidate>
     <div class="dl-field"><label class="dl-label" for="cal-edd">Estimated due date</label>
     <input class="dl-input" type="date" id="cal-edd" name="edd" aria-describedby="cal-err"></div>
@@ -108,7 +108,7 @@ calendar = head("/pregnancy/calendar/", "Pregnancy Calendar: Your 40 Weeks With 
 </div></section>
 <div class="dl-body dl-body-wide">
   <h2 id="weeks">All 42 weeks</h2>
-  <p>Week numbers are completed weeks, counted from the dating start, which is the due date minus 280 days. Week 10 covers 10 weeks 0 days to 10 weeks 6 days. Size comparisons are playful, not measurements.</p>
+  <p>Week numbers are completed weeks, counted from the dating start, which is the due date minus 280 days. Week 10 covers 10 weeks 0 days to 10 weeks 6 days. The due date falls at 40 weeks 0 days, and the calendar continues through week 42. Size comparisons are playful, not measurements.</p>
   <div class="pl-table-scroll"><table class="pl-compare-table" id="cal-table"><caption class="dl-sr">Pregnancy weeks with trimester, stage, size comparison and dates</caption>
   <thead><tr><th scope="col">Week</th><th scope="col">Trimester and stage</th><th scope="col">Size comparison</th><th scope="col" class="cal-dates-h">Your dates</th></tr></thead>
   <tbody>''' + rows + '''</tbody></table></div>
@@ -203,7 +203,7 @@ p = ROOT / "pregnancy/week-by-week/index.html"; s = p.read_text()
 if 'wk-explorer' in s: print('hub already built'); raise SystemExit
 s = re.sub(r'(<main id="main" class="pl-page)(?: dl-v3)?(">)', r'\1 dl-v3\2\n' + explorer.replace('\\', '\\\\'), s, count=1)
 s = s.replace('<title>Pregnancy Week by Week: Weeks 4 to 17 | DueDateLab</title>', '<title>Pregnancy Week by Week: Every Week From 4 to 41 | DueDateLab</title>')
-for src in ('pregnancy-core.js?v=1', 'calendar.js?v=1'):
+for src in ('pregnancy-core.js?v=1', 'calendar.js?v=2'):
     if src not in s: s = s.replace('<script src="/assets/ddl.js', '<script src="/assets/%s"></script>\n<script src="/assets/ddl.js' % src, 1)
 s = re.sub(r'(<time datetime=")[0-9-]+(">Last updated )[A-Za-z]+ \d+, \d+', r'\g<1>%s\g<2>%s' % (TODAY, TODAY_LONG), s, count=1)
 s = re.sub(r'"dateModified":"[0-9-]+"', '"dateModified":"%s"' % TODAY, s, count=1)

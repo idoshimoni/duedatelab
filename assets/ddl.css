@@ -692,12 +692,16 @@ body.dl .pl-page.dl-v3, body.dl[data-calculator] .pl-page.dl-v3, body.dl .pl-pag
 .dl-wkx-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 899px) { .dl-wkx-list { grid-template-columns: 1fr; } .dl-wkx-list img { width: 72px; height: 72px; } .dl .dl-wkx .dl-h1 { font-size: 38px; line-height: 41px; margin-bottom: 20px; } .dl-wkx { padding: 20px 0 32px; } }
 @media print {
-  .dl-header, .dl-footer, .dl-stage, .dl-calactions, .pl-cookie, .dl-skip, .pl-sources, .dl-body h2:not(#weeks), .dl-body > p, .dl-body > ul { display: none !important; }
-  body.dl { background: #fff; font-size: 11pt; line-height: 1.35; }
-  .dl-band-apricot { background: none !important; padding: 0 0 12pt; }
-  .dl-body, .dl .dl-wrap { width: 100%; margin: 0; }
+  .dl-header, .dl-footer, .pl-cookie, .dl-skip, .dl-toc { display: none !important; }
+  body.dl { background: #fff; }
+  body[data-calculator="calendar"] .dl-stage, body[data-calculator="calendar"] .dl-calactions, body[data-calculator="calendar"] .pl-sources,
+  body[data-calculator="calendar"] .dl-body h2:not(#weeks), body[data-calculator="calendar"] .dl-body > p, body[data-calculator="calendar"] .dl-body > ul { display: none !important; }
+  body[data-calculator="calendar"] { font-size: 11pt; line-height: 1.35; }
+  body[data-calculator="calendar"] .dl-band-apricot { background: none !important; padding: 0 0 12pt; }
+  body[data-calculator="calendar"] .dl-body, body[data-calculator="calendar"] .dl-wrap { width: 100%; margin: 0; }
   #cal-table th, #cal-table td { padding: 3pt 6pt; border-bottom: 0.5pt solid #999; background: none !important; }
   .pl-table-scroll { overflow: visible; }
+}
 }
 
 /* Reading grid with contents */
@@ -726,3 +730,20 @@ body.dl .pl-page.dl-v3, body.dl[data-calculator] .pl-page.dl-v3, body.dl .pl-pag
 @media print { .dl-toc { display: none; } }
 .dl .pl-page:not(.pl-hub) .dl-readgrid > .pl-legal > h1 { font-size: 56px; line-height: 58px; letter-spacing: -0.025em; margin-bottom: 16px; }
 @media (max-width: 1023px) { .dl .pl-page:not(.pl-hub) .dl-readgrid > .pl-legal > h1 { font-size: 36px; line-height: 39px; } }
+
+/* Calendar on phones: each week is one block, dates directly under the week number */
+@media screen and (max-width: 699px) {
+  #cal-table, #cal-table tbody, #cal-table tr { display: block; width: 100%; }
+  #cal-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  #cal-table tr { display: grid; grid-template-columns: 1fr; padding: 12px 0; border-bottom: 1px solid var(--mist); }
+  #cal-table th, #cal-table td { display: block; padding: 0; border: 0; background: none; text-align: left; white-space: normal; }
+  #cal-table th { font-size: 18px; line-height: 24px; order: 1; }
+  .cal-personal #cal-table .cal-dates { display: block; order: 2; font-size: 17px; line-height: 25px; white-space: normal; }
+  #cal-table .cal-meta { order: 3; font-size: 15px; line-height: 22px; color: var(--slate); }
+  #cal-table .cal-size { order: 4; font-size: 15px; line-height: 22px; color: var(--slate); }
+  #cal-table .cal-size:empty { display: none; }
+  #cal-table tr.is-now { background: var(--apricot); padding-left: 12px; padding-right: 12px; border-radius: 10px; }
+  #cal-table tr.is-now > * { background: none; }
+  .dl-body-wide .pl-table-scroll { overflow: visible; }
+}
+@media screen and (max-width: 699px) { #cal-table { min-width: 0 !important; } }

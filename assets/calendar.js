@@ -70,17 +70,17 @@
       ];
       function ymd(iso) { return iso.replace(/-/g, ''); }
       var stamp = ymd(C.todayIso()) + 'T000000Z';
-      var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//DueDateLab//Pregnancy calendar//EN', 'CALSCALE:GREGORIAN'];
+      var lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:' + (discreet ? '-//Calendar//Dates//EN' : '-//DueDateLab//Pregnancy calendar//EN'), 'CALSCALE:GREGORIAN'];
       ev.forEach(function (x, i) {
-        lines.push('BEGIN:VEVENT', 'UID:ddl-' + i + '-' + ymd(x[1]) + '@duedatelab.com', 'DTSTAMP:' + stamp,
+        lines.push('BEGIN:VEVENT', 'UID:' + (discreet ? 'd-' : 'ddl-') + i + '-' + ymd(x[1]) + (discreet ? '@local' : '@duedatelab.com'), 'DTSTAMP:' + stamp,
           'DTSTART;VALUE=DATE:' + ymd(x[1]), 'DTEND;VALUE=DATE:' + ymd(C.addDays(x[1], 1)),
           'SUMMARY:' + (discreet ? 'Milestone ' + (i + 1) : x[0]),
-          'DESCRIPTION:' + (discreet ? 'Planning date.' : 'An estimate for planning\\, not a prediction. Confirm dates with your midwife or doctor.'),
+          'DESCRIPTION:' + (discreet ? 'Planning date.' : 'An estimate for planning\\, not a prediction.'),
           'TRANSP:TRANSPARENT', 'END:VEVENT');
       });
       lines.push('END:VCALENDAR');
       var blob = new Blob([lines.join('\r\n') + '\r\n'], { type: 'text/calendar' });
-      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'pregnancy-dates.ics';
+      var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = discreet ? 'dates.ics' : 'pregnancy-dates.ics';
       document.body.appendChild(a); a.click(); a.remove();
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000);
       status.textContent = 'Calendar file downloaded with five dates.';
