@@ -763,3 +763,8 @@ body.dl .pl-page:not(.dl-v3):not(.pl-hub) { max-width: none; }
 @media print { .print-plan body > *:not(main), .print-plan .dl-stage, .print-plan .dl-toc, .print-plan .pl-legal > *:not(#gt-plan-print-area) { display: none !important; } .print-plan #gt-plan-table td { border: 0.5pt solid #666; height: 60pt; } }
 .dl .pl-legal .dl-gtool-out p.dl-gtool-big { font-size: 30px; line-height: 35px; }
 .dl .pl-legal .dl-gtool-out p, .dl .pl-legal .dl-gtool-note { font-size: 16px; line-height: 24px; }
+
+/* Method section inside calculators */
+.dl-method { max-width: var(--dl-read); margin: 48px auto 0; padding-top: 8px; border-top: 1px solid var(--mist); scroll-margin-top: 16px; }
+.dl-method ul { padding-left: 20px; } .dl-method li { margin-bottom: 8px; font-size: 17px; line-height: 27px; }
+.dl-method-sources { font-size: 15px; line-height: 23px; } .dl-method-sources li { font-size: 15px; line-height: 23px; }
