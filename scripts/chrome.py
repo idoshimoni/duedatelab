@@ -18,7 +18,7 @@ CALCULATORS = [
 ]
 PRIMARY = [
     ("/pregnancy/week-by-week/", "Week by week"),
-    ("/articles/", "Guides"),
+    ("/articles/", "Articles"),
     ("/about", "About"),
 ]
 FOOTER = [
@@ -32,7 +32,7 @@ FOOTER = [
     ]),
     ("Pregnancy", [
         ("/pregnancy/week-by-week/", "Week by week"),
-        ("/articles/", "Guides"),
+        ("/articles/", "Articles"),
         ("/methodology/", "How the calculators work"),
         ("/pregnancy/is-this-normal/", "Where to get medical advice"),
     ]),
@@ -49,7 +49,7 @@ FOOTER = [
 LOGO = ('<a class="dl-logo" href="/" aria-label="DueDateLab home">'
         '<svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false">'
         '<path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/>'
-        '<circle cx="50" cy="14" r="6" fill="#EC0D5C"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg>'
+        '<circle class="dl-logo-dot" cx="50" cy="14" r="7"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg>'
         '<span>DueDate<em>Lab</em></span></a>')
 
 
@@ -66,7 +66,7 @@ def header(current):
               + '<li class="dl-burger-h">More</li>'
               + "".join('<li><a href="%s"%s>%s</a></li>' % (u, _cur(u, current), t) for u, t in PRIMARY))
     return ('<!-- ddl:header -->'
-            '<a class="dl-sr" href="#main">Skip to content</a>'
+            '<a class="dl-skip" href="#main">Skip to content</a>'
             '<header class="dl-header"><div class="dl-wrap dl-header-in">' + LOGO +
             '<nav class="dl-nav" aria-label="Main">'
             '<details class="dl-menu"><summary>Calculators</summary><ul class="dl-menu-list">' + calc_items + '</ul></details>'
