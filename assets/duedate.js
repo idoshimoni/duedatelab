@@ -174,8 +174,26 @@
     fieldDd.classList.toggle('hidden', m !== 'duedate');
     if (cycleInput) cycleInput.parentElement.classList.toggle('hidden', m !== 'lmp');
   }
-  modeInputs.forEach(function (r) { r.addEventListener('change', function () { setMode(r.value); }); });
-  setMode('lmp');
+  var shownMode = 'lmp';
+  var _setMode = setMode;
+  setMode = function (m) { shownMode = m; _setMode(m); };
+  function checkedMode() {
+    var c = form.querySelector('input[name="mode"]:checked');
+    return c ? c.value : 'lmp';
+  }
+  /* The browser can restore a different radio and old field values after
+     Back or Forward without firing a change event. The visible fields must
+     always follow the radio that is actually checked. */
+  function syncMode() { if (checkedMode() !== shownMode) { setMode(checkedMode()); return true; } return false; }
+  modeInputs.forEach(function (r) { r.addEventListener('change', function () { setMode(checkedMode()); invalidate(); }); });
+  form.addEventListener('input', function (e) { if (e.target && e.target.name !== 'mode' && e.target.id !== 'dd-remember') invalidate(); });
+  function invalidate() { errMsg.textContent = ''; hideResultBlocks(); }
+  setMode(checkedMode());
+  window.addEventListener('pageshow', function () {
+    syncMode();
+    setTimeout(syncMode, 0);
+    setTimeout(syncMode, 250);
+  });
 
   function hideResultBlocks() {
     if (result) result.classList.add('hidden');
@@ -344,7 +362,11 @@
     // Reset all panels before validation so a previous result doesn't linger.
     hideResultBlocks();
 
-    var mode = form.querySelector('input[name="mode"]:checked').value;
+    if (syncMode()) {
+      errMsg.textContent = 'The form was restored by your browser. Check the date shown, then calculate again.';
+      return;
+    }
+    var mode = checkedMode();
     var C = window.DDLCore;
     var eddIso = null, enteredLmpIso = null, enteredConcIso = null;
     var cycle = 28;
