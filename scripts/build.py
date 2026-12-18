@@ -19,8 +19,7 @@ import os, re, sys, json, glob, subprocess, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from canonical_block import canonical_block  # noqa: E402
-import refresh_canonical_block as rcb          # noqa: E402
+import chrome  # noqa: E402
 
 SITE = "https://duedatelab.com"
 MONTHS = {m: i + 1 for i, m in enumerate(
@@ -72,13 +71,50 @@ def url_path(rel):
         return "/" + rel[:-len("index.html")]
     return "/" + rel[:-len(".html")]
 
+HEAD_ASSETS = ('<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
+               '\n<link rel="stylesheet" href="/assets/styles.css?v=38">'
+               '\n<link rel="stylesheet" href="/assets/ddl.css?v=1">')
+
+
 def apply_chrome(rel, html):
-    url = url_path(rel)
-    block = canonical_block("/404" if rel == "404.html" else url)
-    html, ok1 = rcb._replace_header_block(html, block["desktop_header"], block["mobile_header"])
-    html, ok2 = rcb._replace_drawer(html, block["drawer"])
-    html, ok3 = rcb._replace_footer(html, block["footer"])
-    return html, (ok1 and ok2 and ok3)
+    """Header, footer, shared head assets and body class on every page.
+    First run migrates the pre-2026-12 chrome (pl-header / pl-drawer /
+    pl-footer); later runs replace between the ddl markers."""
+    url = "/404" if rel == "404.html" else url_path(rel)
+    h, f = chrome.header(url), chrome.footer(url)
+    if "<!-- ddl:header -->" in html:
+        html = re.sub(r"<!-- ddl:header -->.*?<!-- /ddl:header -->", lambda m: h, html, flags=re.S)
+    else:
+        html, n = re.subn(r'<header class="pl-header".*?</header>\s*(?:<header class="pl-mobile-header".*?</header>\s*)?'
+                          r'<nav id="mobile-navigation".*?</nav>', lambda m: h, html, count=1, flags=re.S)
+        if not n:
+            return html, False
+    if "<!-- ddl:footer -->" in html:
+        html = re.sub(r"<!-- ddl:footer -->.*?<!-- /ddl:footer -->", lambda m: f, html, flags=re.S)
+    else:
+        html, n = re.subn(r'<footer class="pl-footer".*?</footer>', lambda m: f, html, count=1, flags=re.S)
+        if not n:
+            return html, False
+    # Head: self-hosted fonts, one stylesheet pair, no Google Fonts request.
+    html = re.sub(r'<link rel="preconnect" href="https://fonts\.g[^>]*>\n?', "", html)
+    html = re.sub(r'<link href="https://fonts\.googleapis\.com[^>]*>\n?', "", html)
+    html = re.sub(r'(?:<link rel="preload" href="/assets/fonts/inter-var\.woff2"[^>]*>\n)?<link rel="stylesheet" href="/assets/styles\.css\?v=\d+">(?:\n<link rel="stylesheet" href="/assets/ddl\.css\?v=\d+">)?',
+                  lambda m: HEAD_ASSETS, html, count=1)
+    # Body class and main landmark id.
+    def body(m):
+        tag = m.group(0)
+        if re.search(r'class="[^"]*\bdl\b', tag):
+            return tag
+        if 'class="' in tag:
+            return tag.replace('class="', 'class="dl ', 1)
+        return tag[:-1] + ' class="dl">'
+    html = re.sub(r"<body[^>]*>", body, html, count=1)
+    if 'id="main"' not in html:
+        html = re.sub(r"<main\b", '<main id="main"', html, count=1)
+    if "/assets/ddl.js" not in html:
+        html = html.replace("</body>", '<script src="/assets/ddl.js?v=1" defer></script>\n</body>', 1)
+    return html, True
+
 
 def build_sitemap():
     rows = []
@@ -138,6 +174,8 @@ def main():
     for rel in pages():
         html = read(rel)
         new, ok = apply_chrome(rel, html)
+        if "ddl.css" not in new:
+            ok = False
         if not ok:
             problems.append("chrome markers missing in %s" % rel)
         if new != html:
