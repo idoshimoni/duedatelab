@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon-180.png"/>
 <link rel="icon" href="/favicon.ico" sizes="any"/>
 <link rel="manifest" href="/site.webmanifest"/>
-<meta name="theme-color" content="#1A2E4A"/>
+<meta name="theme-color" content="#182D29"/>
 <meta property="og:type" content="website"/>
 <meta property="og:title" content="Due Date Calculator | DueDateLab"/>
 <meta property="og:description" content="Calculate your pregnancy due date from your last period, conception date, or a known due date. Free, private, and evidence-based."/>
@@ -30,311 +30,175 @@
 <meta name="twitter:description" content="Calculate your pregnancy due date from your last period, conception date, or a known due date. Free, private, and evidence-based."/>
 <meta name="twitter:image" content="https://duedatelab.com/og-image.png"/>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":["WebApplication","WebPage"],"name":"Due Date Calculator","description":"Calculate your pregnancy due date from your last period, conception date, or a known due date. Free, private, and evidence-based.","url":"https://duedatelab.com/","inLanguage":"en","citation":[{"@type":"CreativeWork","name":"ACOG Committee Opinion No. 700: Methods for Estimating the Due Date","url":"https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date"},{"@type":"CreativeWork","name":"NHS Due date calculator guidance","url":"https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/"}],"subjectOf":{"@type":"WebPage","url":"https://duedatelab.com/methodology/due-date-calculator"},"publisher":{"@type":"Organization","name":"DueDateLab","url":"https://duedatelab.com/","logo":{"@type":"ImageObject","url":"https://duedatelab.com/assets/duedatelab-mark-512.png","width":512,"height":512},"foundingDate":"2026","foundingLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressCountry":"BE"}},"contactPoint":{"@type":"ContactPoint","contactType":"editorial","email":"hello@duedatelab.com","availableLanguage":["en"]},"sameAs":[]},"applicationCategory":"HealthApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Person","@id":"https://duedatelab.com/about#noa-lind","name":"Noa Lind","url":"https://duedatelab.com/about#noa-lind"},"dateModified":"2026-12-18"}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a due date calculator?","acceptedAnswer":{"@type":"Answer","text":"A due date calculated from your last menstrual period is an estimate. Few babies arrive exactly on the predicted day. Pregnancy normally lasts 37 to 42 weeks from the first day of the last period. An early ultrasound, especially in the first trimester, is the most precise way to date a pregnancy and is what your clinician will usually rely on."}},{"@type":"Question","name":"When should I calculate my due date?","acceptedAnswer":{"@type":"Answer","text":"You can calculate as soon as you know the first day of your last period or your estimated conception date. A clinician will usually confirm or adjust the date at your first prenatal visit using an ultrasound, which is why your pregnancy app and your chart may show slightly different dates early on."}},{"@type":"Question","name":"What if my cycle isn't 28 days?","acceptedAnswer":{"@type":"Answer","text":"Our calculator lets you enter your cycle length. A longer cycle shifts ovulation and conception later, which moves the due date later by the same number of days. A shorter cycle moves it earlier. The adjustment matters most when your cycle is more than a few days off from 28."}},{"@type":"Question","name":"Is LMP or ultrasound more accurate for dating?","acceptedAnswer":{"@type":"Answer","text":"A first-trimester ultrasound is the most accurate way to establish or confirm gestational age. LMP-based dating is close when cycles are regular, but it can be off by a week or more when cycles vary or ovulation was unusually early or late. The threshold for switching to ultrasound dating depends on gestational age and follows banded thresholds that vary from roughly 5 days in the first trimester to 21 days near term. See our methodology page for the full table."}},{"@type":"Question","name":"Can my due date change later in pregnancy?","acceptedAnswer":{"@type":"Answer","text":"Clinical guidance generally keeps the first-trimester due date once it is set, because early ultrasounds are more precise than later ones. After about 14 weeks, fetal size varies more between healthy pregnancies, so a later ultrasound is rarely used to reassign the due date unless no earlier dating exists."}},{"@type":"Question","name":"What if I don't know my last period date?","acceptedAnswer":{"@type":"Answer","text":"Use the conception date option if you know when you conceived, or the due date option if a clinician has already given you one. If none of these are known, an early dating ultrasound is the most reliable path and will produce an estimate within a few days either way."}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How accurate is a due date calculator?","acceptedAnswer":{"@type":"Answer","text":"A due date calculated from your last period is an estimate. Few babies arrive exactly on the predicted day. Pregnancy normally lasts 37 to 42 weeks from the first day of the last period. An early ultrasound, especially in the first trimester, is the most precise way to date a pregnancy and is what your clinician will usually rely on."}},{"@type":"Question","name":"What if my cycle is not 28 days?","acceptedAnswer":{"@type":"Answer","text":"Enter your usual cycle length. A longer cycle shifts ovulation later, which moves the due date later by the same number of days; a shorter cycle moves it earlier. A 32-day cycle moves the due date 4 days later."}},{"@type":"Question","name":"Is a last-period date or an ultrasound more accurate?","acceptedAnswer":{"@type":"Answer","text":"A first-trimester ultrasound is the most accurate way to establish gestational age. Last-period dating is close when cycles are regular, but it can be off by a week or more when cycles vary. This calculator does not take scan measurements. If your care team has given you a due date from a scan, choose Known due date and enter it."}},{"@type":"Question","name":"What if I do not know my last period date?","acceptedAnswer":{"@type":"Answer","text":"Use the conception option if you know when you conceived, or the known due date option if a clinician has already given you one. If you know neither, an early dating scan is the most reliable route."}}]}</script>
 <!-- /pl-seo-block -->
 <title>Due Date Calculator | DueDateLab</title>
 <meta name="description" content="Calculate your pregnancy due date from your last period, conception date, or a known due date. Free, private, and evidence-based."/>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/styles.css?v=37">
+<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/styles.css?v=38">
+<link rel="stylesheet" href="/assets/ddl.css?v=7">
 </head>
-<body data-calculator="due-date" data-build-version="step3.1-2026-04-26-round4">
-<header class="pl-header" role="banner"><a class="ddl-logo pl-logo" href="/" aria-label="DueDateLab home" data-pl-logo><svg class="ddl-logo-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="50" cy="14" r="6" fill="#EC0D5C"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg><span>DueDate<em>Lab</em></span></a><nav class="pl-nav" aria-label="Main"><ul class="pl-nav-list"><li class="pl-nav-item"><a href="/" class="pl-nav-link" aria-current="page" data-nav-label="due-date" data-nav-area="desktop">Due Date</a></li><li class="pl-nav-item" data-pl-dropdown data-nav-label="cycle-fertility"><button type="button" class="pl-nav-link" aria-expanded="false" aria-controls="nav-cycle">Cycle &amp; Fertility<svg class="icon caret" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="nav-cycle" class="pl-dropdown" hidden><li class="pl-dropdown-group-label">Tools</li><li><a href="/period-calculator" data-nav-area="desktop" data-nav-label="cycle-fertility"><span>Period Calculator</span><span class="pl-badge">Tool</span></a></li><li><a href="/ovulation-calculator" data-nav-area="desktop" data-nav-label="cycle-fertility"><span>Ovulation Calculator</span><span class="pl-badge">Tool</span></a></li><li><a href="/conception-calculator" data-nav-area="desktop" data-nav-label="cycle-fertility"><span>Conception Calculator</span><span class="pl-badge">Tool</span></a></li><li class="pl-dropdown-divider" aria-hidden="true"></li><li class="pl-dropdown-group-label">Guides</li><li><a href="/articles/spotting-during-ovulation" data-nav-area="desktop" data-nav-label="cycle-fertility"><span>Spotting During Ovulation</span><span class="pl-badge badge-article">Article</span></a></li><li><a href="/articles/implantation-bleeding" data-nav-area="desktop" data-nav-label="cycle-fertility"><span>Implantation Bleeding</span><span class="pl-badge badge-article">Article</span></a></li><li class="pl-dropdown-divider" aria-hidden="true"></li><li><a href="/cycle-and-fertility/" class="pl-dropdown-cta" data-nav-area="desktop" data-nav-label="cycle-fertility"><span>View all Cycle &amp; Fertility</span><svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li class="pl-nav-item" data-pl-dropdown data-nav-label="pregnancy"><button type="button" class="pl-nav-link" aria-expanded="false" aria-controls="nav-pregnancy">Pregnancy<svg class="icon caret" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="nav-pregnancy" class="pl-dropdown" hidden><li class="pl-dropdown-group-label">Tools</li><li><a href="/pregnancy/week-by-week/" data-nav-area="desktop" data-nav-label="pregnancy"><span>Week by Week</span><span class="pl-badge">Tool</span></a></li><li><a href="/pregnancy/weeks-to-months/" data-nav-area="desktop" data-nav-label="pregnancy"><span>Weeks to Months Calculator</span><span class="pl-badge">Tool</span></a></li><li><a href="/chinese-gender-chart" data-nav-area="desktop" data-nav-label="pregnancy"><span>Chinese Gender Chart</span><span class="pl-badge badge-entertainment">Entertainment</span></a></li><li class="pl-dropdown-divider" aria-hidden="true"></li><li class="pl-dropdown-group-label">Guides</li><li><a href="/articles/first-trimester-week-by-week" data-nav-area="desktop" data-nav-label="pregnancy"><span>First Trimester Week by Week</span><span class="pl-badge badge-article">Article</span></a></li><li><a href="/articles/due-date-vs-conception-date" data-nav-area="desktop" data-nav-label="pregnancy"><span>Due Date vs Conception Date</span><span class="pl-badge badge-article">Article</span></a></li><li class="pl-dropdown-divider" aria-hidden="true"></li><li class="pl-dropdown-group-label">Reference</li><li><a href="/articles/chinese-gender-chart-accuracy" data-nav-area="desktop" data-nav-label="pregnancy"><span>Chinese Gender Chart Accuracy</span><span class="pl-badge badge-article">Article</span></a></li><li><a href="/pregnancy/is-this-normal/" data-nav-area="desktop" data-nav-label="pregnancy"><span>Where to Get Medical Advice</span><span class="pl-badge badge-article">Article</span></a></li><li class="pl-dropdown-divider" aria-hidden="true"></li><li><a href="/pregnancy/" class="pl-dropdown-cta" data-nav-area="desktop" data-nav-label="pregnancy"><span>View all Pregnancy</span><svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li class="pl-nav-item" data-pl-dropdown data-nav-label="baby-child"><button type="button" class="pl-nav-link" aria-expanded="false" aria-controls="nav-baby-child">Baby &amp; Child<svg class="icon caret" width="10" height="10" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 4.5 L6 8 L9.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="nav-baby-child" class="pl-dropdown" hidden><li class="pl-dropdown-group-label">Tools</li><li><a href="/baby-percentile" data-nav-area="desktop" data-nav-label="baby-child"><span>Baby Percentile Calculator</span><span class="pl-badge">Tool</span></a></li><li><a href="/sleep-needs-by-age" data-nav-area="desktop" data-nav-label="baby-child"><span>Sleep Needs by Age</span><span class="pl-badge">Tool</span></a></li><li class="pl-dropdown-divider" aria-hidden="true"></li><li class="pl-dropdown-group-label">Guides</li><li><a href="/articles/sleep-regressions-by-month" data-nav-area="desktop" data-nav-label="baby-child"><span>Sleep Regressions by Month</span><span class="pl-badge badge-article">Article</span></a></li><li><a href="/articles/4-month-sleep-regression" data-nav-area="desktop" data-nav-label="baby-child"><span>4 Month Sleep Regression</span><span class="pl-badge badge-article">Article</span></a></li><li><a href="/articles/8-month-sleep-regression" data-nav-area="desktop" data-nav-label="baby-child"><span>8 Month Sleep Regression</span><span class="pl-badge badge-article">Article</span></a></li><li><a href="/articles/baby-percentile-explained" data-nav-area="desktop" data-nav-label="baby-child"><span>Baby Percentile Explained</span><span class="pl-badge badge-article">Article</span></a></li><li class="pl-dropdown-divider" aria-hidden="true"></li><li><a href="/baby-child/" class="pl-dropdown-cta" data-nav-area="desktop" data-nav-label="baby-child"><span>View all Baby &amp; Child</span><svg class="icon" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li></ul></li><li class="pl-nav-item"><a href="/articles/" class="pl-nav-link" data-nav-label="articles" data-nav-area="desktop">Articles</a></li></ul></nav></header><header class="pl-mobile-header" role="banner"><a class="ddl-logo pl-logo" href="/" aria-label="DueDateLab home" data-pl-logo><svg class="ddl-logo-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="50" cy="14" r="6" fill="#EC0D5C"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg><span>DueDate<em>Lab</em></span></a><button type="button" class="pl-hamburger" data-pl-hamburger aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-navigation"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button></header>
-<nav id="mobile-navigation" class="pl-drawer" aria-label="Mobile navigation" data-pl-drawer hidden><div class="pl-drawer-priority"><a href="/" class="pl-drawer-link" aria-current="page" data-nav-area="drawer" data-nav-label="due-date">Due Date Calculator</a><a href="/calculators/" class="pl-drawer-link" data-nav-area="drawer" data-nav-label="all-calculators">All Calculators</a></div><div class="pl-drawer-divider" aria-hidden="true"></div><div class="pl-drawer-section"><button type="button" class="pl-drawer-section-header" aria-expanded="false" aria-controls="drawer-cycle" data-section-label="cycle-fertility"><span>Cycle &amp; Fertility</span><svg class="icon chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="drawer-cycle" class="pl-drawer-section-items" hidden><li><a href="/period-calculator" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="cycle-fertility"><span>Period Calculator</span></a></li><li><a href="/ovulation-calculator" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="cycle-fertility"><span>Ovulation Calculator</span></a></li><li><a href="/conception-calculator" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="cycle-fertility"><span>Conception Calculator</span></a></li><li><a href="/articles/spotting-during-ovulation" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="cycle-fertility"><span>Spotting During Ovulation</span></a></li><li><a href="/articles/implantation-bleeding" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="cycle-fertility"><span>Implantation Bleeding</span></a></li><li><a href="/cycle-and-fertility/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="cycle-fertility"><span>View all Cycle &amp; Fertility</span></a></li></ul></div><div class="pl-drawer-section"><button type="button" class="pl-drawer-section-header" aria-expanded="false" aria-controls="drawer-pregnancy" data-section-label="pregnancy"><span>Pregnancy</span><svg class="icon chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="drawer-pregnancy" class="pl-drawer-section-items" hidden><li><a href="/pregnancy/week-by-week/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>Week by Week</span></a></li><li><a href="/pregnancy/weeks-to-months/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>Weeks to Months Calculator</span></a></li><li><a href="/chinese-gender-chart" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>Chinese Gender Chart</span><span class="pl-badge badge-entertainment">Entertainment</span></a></li><li><a href="/articles/first-trimester-week-by-week" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>First Trimester Week by Week</span></a></li><li><a href="/articles/due-date-vs-conception-date" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>Due Date vs Conception Date</span></a></li><li><a href="/articles/chinese-gender-chart-accuracy" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>Chinese Gender Chart Accuracy</span></a></li><li><a href="/pregnancy/is-this-normal/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>Where to Get Medical Advice</span></a></li><li><a href="/pregnancy/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="pregnancy"><span>View all Pregnancy</span></a></li></ul></div><div class="pl-drawer-section"><button type="button" class="pl-drawer-section-header" aria-expanded="false" aria-controls="drawer-baby-child" data-section-label="baby-child"><span>Baby &amp; Child</span><svg class="icon chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="drawer-baby-child" class="pl-drawer-section-items" hidden><li><a href="/baby-percentile" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="baby-child"><span>Baby Percentile Calculator</span></a></li><li><a href="/sleep-needs-by-age" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="baby-child"><span>Sleep Needs by Age</span></a></li><li><a href="/articles/sleep-regressions-by-month" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="baby-child"><span>Sleep Regressions by Month</span></a></li><li><a href="/articles/4-month-sleep-regression" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="baby-child"><span>4 Month Sleep Regression</span></a></li><li><a href="/articles/8-month-sleep-regression" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="baby-child"><span>8 Month Sleep Regression</span></a></li><li><a href="/articles/baby-percentile-explained" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="baby-child"><span>Baby Percentile Explained</span></a></li><li><a href="/baby-child/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="baby-child"><span>View all Baby &amp; Child</span></a></li></ul></div><div class="pl-drawer-section"><button type="button" class="pl-drawer-section-header" aria-expanded="false" aria-controls="drawer-articles" data-section-label="articles"><span>Articles</span><svg class="icon chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="drawer-articles" class="pl-drawer-section-items" hidden><li><a href="/articles/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="articles"><span>All articles</span></a></li><li><a href="/articles/generations-by-year" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="articles"><span>Generations by Year</span></a></li><li><a href="/methodology/" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="articles"><span>Methodology</span></a></li></ul></div><div class="pl-drawer-section"><button type="button" class="pl-drawer-section-header" aria-expanded="false" aria-controls="drawer-about" data-section-label="about"><span>About</span><svg class="icon chevron" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M4.5 2.5 L8 6 L4.5 9.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul id="drawer-about" class="pl-drawer-section-items" hidden><li><a href="/about" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="about"><span>About</span></a></li><li><a href="/privacy" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="about"><span>Privacy</span></a></li><li><a href="/terms" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="about"><span>Terms</span></a></li><li><a href="/disclaimer" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="about"><span>Disclaimer</span></a></li><li><a href="/contact" class="pl-drawer-sublink" data-nav-area="drawer" data-nav-label="about"><span>Contact</span></a></li></ul></div></nav>
+<body class="dl" data-calculator="due-date">
+<!-- ddl:header --><a class="dl-skip" href="#main">Skip to content</a><header class="dl-header"><div class="dl-wrap dl-header-in"><a class="dl-logo" href="/" aria-label="DueDateLab home"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle class="dl-logo-dot" cx="50" cy="14" r="7"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg><span>DueDate<em>Lab</em></span></a><nav class="dl-nav" aria-label="Main"><details class="dl-menu"><summary>Calculators</summary><ul class="dl-menu-list"><li><a href="/" aria-current="page">Due Date Calculator<small>From last period, conception or a known date</small></a></li><li><a href="/pregnancy/calendar/">Pregnancy Calendar<small>All 40 weeks with your dates, to print or export</small></a></li><li><a href="/pregnancy/date-calculator/">Pregnancy Date Calculator<small>Week to date, and date to week</small></a></li><li><a href="/pregnancy/weeks-to-months/">Weeks to Months<small>How many months is each pregnancy week</small></a></li><li><a href="/conception-calculator">Conception Calculator<small>Estimate when conception happened</small></a></li><li><a href="/ovulation-calculator">Ovulation Calculator<small>Estimated fertile window</small></a></li><li><a href="/period-calculator">Period Calculator<small>Next period and cycle calendar</small></a></li><li><a href="/baby-percentile">Baby Percentile<small>WHO growth standards</small></a></li><li><a href="/sleep-needs-by-age">Sleep Needs by Age<small>Recommended sleep, 0 to 18 years</small></a></li><li><a href="/chinese-gender-chart">Chinese Gender Chart<small>For fun, not evidence-based</small></a></li></ul></details><a href="/pregnancy/week-by-week/">Week by week</a><a href="/articles/">Articles</a><a href="/about">About</a></nav><details class="dl-burger"><summary aria-label="Menu"><span class="dl-burger-ico"></span></summary><ul class="dl-burger-list"><li class="dl-burger-h">Calculators</li><li><a href="/" aria-current="page">Due Date Calculator</a></li><li><a href="/pregnancy/calendar/">Pregnancy Calendar</a></li><li><a href="/pregnancy/date-calculator/">Pregnancy Date Calculator</a></li><li><a href="/pregnancy/weeks-to-months/">Weeks to Months</a></li><li><a href="/conception-calculator">Conception Calculator</a></li><li><a href="/ovulation-calculator">Ovulation Calculator</a></li><li><a href="/period-calculator">Period Calculator</a></li><li><a href="/baby-percentile">Baby Percentile</a></li><li><a href="/sleep-needs-by-age">Sleep Needs by Age</a></li><li><a href="/chinese-gender-chart">Chinese Gender Chart</a></li><li class="dl-burger-h">More</li><li><a href="/pregnancy/week-by-week/">Week by week</a></li><li><a href="/articles/">Articles</a></li><li><a href="/about">About</a></li></ul></details></div></header><!-- /ddl:header -->
 
-<main class="pl-page">
-  <div class="pl-card">
-    <div class="pl-card-hero" aria-hidden="true"><img src="/assets/hero-garland.webp" alt="" width="1200" height="369" fetchpriority="high"></div>
-    <h1 class="pl-h1">Due Date Calculator</h1>
-    <p class="pl-byline" style="font-size:13px;color:#5A6B82;margin:0 0 14px;line-height:1.5;">Created by <a href="/about#noa-lind" data-cta-source="byline" style="font-weight:600;color:#1A2E4A;">Noa Lind, creator of DueDateLab</a> &middot; Last updated <time datetime="2026-12-18">December 18, 2026</time></p>
-    <p class="pl-sub">Estimate your due date from your last period, conception date, or a known due date.</p>
-    <form id="dd-form" method="dialog" novalidate>
-      <div class="pl-field" style="margin-bottom:20px">
-        <label>How do you want to calculate?</label>
-        <label class="pl-radio"><input type="radio" name="mode" value="lmp" checked> Last menstrual period</label>
-        <label class="pl-radio"><input type="radio" name="mode" value="conception"> Conception date</label>
-        <label class="pl-radio"><input type="radio" name="mode" value="duedate"> I already know my due date</label>
+<main id="main" class="dl-main">
+<section class="dl-stage" aria-labelledby="dd-h1">
+  <div class="dl-wrap dl-hero">
+    <div class="dl-card">
+      <span class="dl-mini" aria-hidden="true"><svg viewBox="0 0 68 68"><path d="M14.2 53.8 A28 28 0 1 1 53.8 53.8" class="dl-dial-track"/><path d="M14.2 53.8 A28 28 0 0 1 11.4 19.5" class="dl-dial-fill"/></svg><img src="/assets/weeks/week-11.webp" alt="" width="44" height="44"></span>
+      <h1 class="dl-h1" id="dd-h1">Due date <br class="dl-br">calculator</h1>
+      <p class="dl-lede">Find your estimated due date and see where you are today.</p>
+      <form id="dd-form" class="dl-form" method="dialog" novalidate>
+        <fieldset class="dl-seg">
+          <legend>Calculate from</legend>
+          <div class="dl-seg-track">
+            <label><input type="radio" name="mode" value="lmp" checked>Last period</label>
+            <label><input type="radio" name="mode" value="conception">Conception</label>
+            <label><input type="radio" name="mode" value="duedate">Known due date</label>
+          </div>
+        </fieldset>
+        <div class="dl-row">
+          <div class="dl-field" id="dd-field-lmp">
+            <label class="dl-label" for="dd-lmp">First day of your last period</label>
+            <input class="dl-input" type="date" id="dd-lmp" name="lmp" aria-describedby="dd-err">
+          </div>
+          <div class="dl-field" id="dd-field-conc" hidden>
+            <label class="dl-label" for="dd-conc">Estimated conception date</label>
+            <input class="dl-input" type="date" id="dd-conc" name="conception" aria-describedby="dd-err">
+          </div>
+          <div class="dl-field" id="dd-field-dd" hidden>
+            <label class="dl-label" for="dd-dd">Your due date</label>
+            <input class="dl-input" type="date" id="dd-dd" name="duedate" aria-describedby="dd-err">
+          </div>
+          <div class="dl-field" id="dd-field-cycle">
+            <label class="dl-label" for="dd-cycle">Cycle length, in days</label>
+            <input class="dl-input" type="number" id="dd-cycle" name="cycle" value="28" min="21" max="45" step="1" inputmode="numeric" aria-describedby="dd-cycle-hint dd-err">
+          </div>
+        </div>
+        <p class="dl-hint" id="dd-cycle-hint">Leave the cycle at 28 if you are not sure.</p>
+        <p class="dl-err" id="dd-err" role="alert"></p>
+        <button type="submit" class="dl-btn" id="dd-submit">Calculate due date</button>
+        <p class="dl-privacy">No account. Dates stay on this device.</p>
+        <noscript><p class="dl-privacy">The calculator needs JavaScript. The example, the week guides and the method are available without it.</p></noscript>
+      </form>
+    </div>
+
+    <div class="dl-cal" id="dd-panel" data-state="example">
+      <p class="dl-tag" id="dd-tag">Example timeline · Dec 18, 2026</p>
+      <h2 class="dl-kicker" id="dd-kicker" tabindex="-1" aria-label="Example estimated due date"><span id="dd-kicker-t">Estimated due date</span> · <span id="dd-day">Friday</span></h2>
+      <p class="dl-date"><output id="dd-big" for="dd-lmp dd-conc dd-dd dd-cycle">July 9, 2027</output></p>
+      <p class="dl-age" id="dd-along">Example · 11 weeks, 0 days · First trimester</p>
+      <div class="dl-dialrow">
+        <button type="button" class="dl-arrow" id="dd-prev" aria-label="Previous week">&#8592;</button>
+        <figure class="dl-dial" id="dd-dial"><svg viewBox="0 0 400 400" aria-hidden="true" focusable="false"><path class="dl-dial-track" d="M76.96 323.04 A174 174 0 1 1 323.04 323.04"/><g class="dl-dial-ticks"><line x1="85.4" y1="314.6" x2="98.2" y2="301.8" class="mj"/><line x1="72.8" y1="300.3" x2="79.8" y2="294.7"/><line x1="61.9" y1="284.6" x2="69.5" y2="279.9"/><line x1="52.9" y1="267.8" x2="61.1" y2="264.1"/><line x1="45.9" y1="250.1" x2="54.5" y2="247.3"/><line x1="41.1" y1="231.6" x2="49.9" y2="229.8"/><line x1="38.5" y1="212.7" x2="47.5" y2="212.0"/><line x1="38.1" y1="193.6" x2="47.1" y2="194.0"/><line x1="40.0" y1="174.7" x2="48.9" y2="176.1"/><line x1="44.1" y1="156.0" x2="52.7" y2="158.5"/><line x1="50.3" y1="138.0" x2="58.6" y2="141.4"/><line x1="58.7" y1="120.8" x2="66.5" y2="125.2"/><line x1="68.9" y1="104.8" x2="76.2" y2="110.1"/><line x1="81.0" y1="90.0" x2="87.6" y2="96.1"/><line x1="94.8" y1="76.8" x2="106.5" y2="90.5" class="mj"/><line x1="110.0" y1="65.3" x2="115.0" y2="72.8"/><line x1="126.5" y1="55.7" x2="130.5" y2="63.7"/><line x1="143.9" y1="48.0" x2="147.0" y2="56.5"/><line x1="162.2" y1="42.5" x2="164.3" y2="51.2"/><line x1="181.0" y1="39.1" x2="182.0" y2="48.1"/><line x1="200.0" y1="38.0" x2="200.0" y2="47.0"/><line x1="219.0" y1="39.1" x2="218.0" y2="48.1"/><line x1="237.8" y1="42.5" x2="235.7" y2="51.2"/><line x1="256.1" y1="48.0" x2="253.0" y2="56.5"/><line x1="273.5" y1="55.7" x2="269.5" y2="63.7"/><line x1="290.0" y1="65.3" x2="285.0" y2="72.8"/><line x1="305.2" y1="76.8" x2="299.4" y2="83.7"/><line x1="319.0" y1="90.0" x2="312.4" y2="96.1"/><line x1="331.1" y1="104.8" x2="316.5" y2="115.4" class="mj"/><line x1="341.3" y1="120.8" x2="333.5" y2="125.2"/><line x1="349.7" y1="138.0" x2="341.4" y2="141.4"/><line x1="355.9" y1="156.0" x2="347.3" y2="158.5"/><line x1="360.0" y1="174.7" x2="351.1" y2="176.1"/><line x1="361.9" y1="193.6" x2="352.9" y2="194.0"/><line x1="361.5" y1="212.7" x2="352.5" y2="212.0"/><line x1="358.9" y1="231.6" x2="350.1" y2="229.8"/><line x1="354.1" y1="250.1" x2="345.5" y2="247.3"/><line x1="347.1" y1="267.8" x2="338.9" y2="264.1"/><line x1="338.1" y1="284.6" x2="330.5" y2="279.9"/><line x1="327.2" y1="300.3" x2="320.2" y2="294.7"/><line x1="314.6" y1="314.6" x2="301.8" y2="301.8" class="mj"/></g><path class="dl-dial-fill" id="dd-arc" d="M76.96 323.04 A174 174 0 1 1 323.04 323.04" pathLength="1000" stroke-dasharray="275 1000"/><rect class="dl-dial-view" id="dd-view-mark" x="-9" y="-9" width="18" height="18" hidden/><circle class="dl-dial-now" id="dd-now" r="13" cx="0" cy="0"/></svg><div class="dl-dial-nums" aria-hidden="true"><span style="left:28.1%;top:71.9%">0</span><span style="left:29.9%;top:26.4%">14</span><span style="left:75.1%;top:31.8%">28</span><span style="left:71.9%;top:71.9%">40</span></div><p class="dl-dial-gap" id="dd-gap">Week 11</p><div class="dl-dial-disc"><img id="dd-illo" src="/assets/weeks/week-11.webp" alt="" width="208" height="208" fetchpriority="high"></div></figure>
+        <button type="button" class="dl-arrow" id="dd-next" aria-label="Next week">&#8594;</button>
       </div>
-      <div class="pl-field" id="dd-field-lmp">
-        <label for="dd-lmp">First day of last period</label>
-        <input class="pl-input" type="date" id="dd-lmp" name="lmp">
-      </div>
-      <div class="pl-field" id="dd-field-conc">
-        <label for="dd-conc">Estimated conception date</label>
-        <input class="pl-input" type="date" id="dd-conc" name="conception">
-      </div>
-      <div class="pl-field" id="dd-field-dd">
-        <label for="dd-dd">Due date</label>
-        <input class="pl-input" type="date" id="dd-dd" name="duedate">
-      </div>
-      <div class="pl-field">
-        <label for="dd-cycle">Cycle length (days)</label>
-        <input class="pl-input" type="number" id="dd-cycle" name="cycle" value="28" min="21" max="45" step="1" inputmode="numeric">
-      </div>
-      <div id="dd-err" class="pl-err-msg"></div>
-      <button type="submit" class="pl-cta">Calculate due date</button>
-    </form>
+      <p class="dl-tri" id="dd-tri">About the size of a fig</p>
+      <p class="dl-resetrow"><button type="button" class="dl-linkbtn" id="dd-reset" hidden>Reset example</button></p>
+      <p class="dl-fine" id="dd-fruit-fine">Size comparison only. Every baby grows differently.</p>
+      <p class="dl-basis" id="dd-sub">This is a sample. Enter your own date to see your calendar.</p>
+      <p class="dl-edit" id="dd-edit" hidden><a href="#dd-form" id="dd-edit-link">Edit dates</a></p>
+      <p class="dl-sr" id="dd-status" role="status" aria-atomic="true"></p>
+    </div>
   </div>
+</section>
 
-  <div class="pl-answer" role="note" aria-label="Quick answer" style="background:#F5F7FB;border:1px solid #E4E8F1;border-radius:10px;padding:12px 16px;margin:18px 0 6px;font-size:15px;line-height:1.5;color:#1F2937;">
-    <strong style="color:#1A2E4A;">Short answer:</strong> Your due date is the first day of your last menstrual period plus 280 days (Naegele's rule), adjusted for cycle length. Few babies arrive exactly on the predicted day. Pregnancy normally lasts 37 to 42 weeks from the first day of the last period. See the <a href="/methodology/due-date-calculator" style="color:#EC0D5C;text-decoration:underline;">methodology</a> for formulas and sources.
+<section class="dl-band dl-band-apricot" id="dd-dates" hidden aria-labelledby="dates-h">
+  <div class="dl-wrap">
+    <h2 class="dl-sr" id="dates-h">Your key dates</h2>
+    <p class="dl-keybasis" id="dd-basis"></p>
+    <dl class="dl-keydates">
+      <div><dt id="dd-k1-l"></dt><dd id="dd-k1"></dd><p id="dd-k1-n"></p></div>
+      <div><dt>Full term</dt><dd id="dd-fullterm"></dd><p>39 weeks 0 days to 40 weeks 6 days.</p></div>
+      <div><dt>Broad birth window</dt><dd id="dd-window"></dd><p>37 weeks 0 days to 42 weeks 0 days. An estimate of timing, not a promise of a day.</p></div>
+    </dl>
+    <div class="dl-keymore">
+      <details class="dl-table-alt">
+        <summary>All dates as a table</summary>
+        <table id="dd-table"><caption class="dl-sr">Your pregnancy dates</caption><tbody></tbody></table>
+      </details>
+      <div class="dl-remember">
+        <label><input type="checkbox" id="dd-remember"> Remember my dates on this device</label>
+        <small id="dd-remember-note">Off by default. If you tick it, your estimated due date is kept in this browser only, for up to 300 days, so the week pages can show your week. It is never sent anywhere.</small>
+        <p id="dd-saved" hidden>Dates are saved on this device. <button type="button" class="dl-linkbtn" id="dd-forget">Forget saved dates</button></p>
+      </div>
+    </div>
   </div>
+</section>
 
-  <section class="pl-weekstrip" aria-labelledby="dd-weekstrip-h">
-    <h2 id="dd-weekstrip-h" class="pl-weekstrip-h">Your baby, week by week</h2>
-    <p class="pl-weekstrip-sub">From poppy seed to pumpkin &mdash; tap a week to read about it.</p>
-    <ul class="pl-weekstrip-list">
-      <li><a href="/pregnancy/week-by-week/8-weeks-pregnant/" data-cta-source="weekstrip"><img src="/assets/weeks/week-08.webp" alt="Week 8 size illustration: a raspberry" loading="lazy" width="72" height="72"><span>Week 8</span></a></li>
-      <li><a href="/pregnancy/week-by-week/12-weeks-pregnant/" data-cta-source="weekstrip"><img src="/assets/weeks/week-12.webp" alt="Week 12 size illustration: a plum" loading="lazy" width="72" height="72"><span>Week 12</span></a></li>
-      <li><a href="/pregnancy/week-by-week/16-weeks-pregnant/" data-cta-source="weekstrip"><img src="/assets/weeks/week-16.webp" alt="Week 16 size illustration: an avocado" loading="lazy" width="72" height="72"><span>Week 16</span></a></li>
-      <li><a href="/pregnancy/week-by-week/" data-cta-source="weekstrip"><img src="/assets/weeks/week-20.webp" alt="Week 20 size illustration: a banana" loading="lazy" width="72" height="72"><span>Week 20</span></a></li>
-      <li><a href="/pregnancy/week-by-week/" data-cta-source="weekstrip"><img src="/assets/weeks/week-24.webp" alt="Week 24 size illustration: an ear of corn" loading="lazy" width="72" height="72"><span>Week 24</span></a></li>
-      <li><a href="/pregnancy/week-by-week/" data-cta-source="weekstrip"><img src="/assets/weeks/week-28.webp" alt="Week 28 size illustration: an eggplant" loading="lazy" width="72" height="72"><span>Week 28</span></a></li>
-      <li><a href="/pregnancy/week-by-week/" data-cta-source="weekstrip"><img src="/assets/weeks/week-32.webp" alt="Week 32 size illustration: a napa cabbage" loading="lazy" width="72" height="72"><span>Week 32</span></a></li>
-      <li><a href="/pregnancy/week-by-week/" data-cta-source="weekstrip"><img src="/assets/weeks/week-36.webp" alt="Week 36 size illustration: a head of romaine lettuce" loading="lazy" width="72" height="72"><span>Week 36</span></a></li>
-      <li><a href="/pregnancy/week-by-week/" data-cta-source="weekstrip"><img src="/assets/weeks/week-40.webp" alt="Week 40 size illustration: a small pumpkin" loading="lazy" width="72" height="72"><span>Week 40</span></a></li>
+<section class="dl-stage dl-explore" aria-labelledby="wk-h">
+  <div class="dl-wrap">
+    <div class="dl-explore-head">
+      <h2 class="dl-h2" id="wk-h">Explore your weeks</h2>
+      <div class="dl-explore-nav" id="dd-explore-nav" hidden>
+        <button type="button" class="dl-linkbtn" id="dd-reset2" hidden>Back to today</button>
+        <button type="button" class="dl-arrow" id="dd-prev2" aria-label="Previous week">&#8592;</button>
+        <label class="dl-sr" for="dd-week-select">Jump to week</label>
+        <select id="dd-week-select" class="dl-select"><option value="4">Week 4</option><option value="5">Week 5</option><option value="6">Week 6</option><option value="7">Week 7</option><option value="8">Week 8</option><option value="9">Week 9</option><option value="10">Week 10</option><option value="11" selected>Week 11</option><option value="12">Week 12</option><option value="13">Week 13</option><option value="14">Week 14</option><option value="15">Week 15</option><option value="16">Week 16</option><option value="17">Week 17</option><option value="18">Week 18</option><option value="19">Week 19</option><option value="20">Week 20</option><option value="21">Week 21</option><option value="22">Week 22</option><option value="23">Week 23</option><option value="24">Week 24</option><option value="25">Week 25</option><option value="26">Week 26</option><option value="27">Week 27</option><option value="28">Week 28</option><option value="29">Week 29</option><option value="30">Week 30</option><option value="31">Week 31</option><option value="32">Week 32</option><option value="33">Week 33</option><option value="34">Week 34</option><option value="35">Week 35</option><option value="36">Week 36</option><option value="37">Week 37</option><option value="38">Week 38</option><option value="39">Week 39</option><option value="40">Week 40</option><option value="41">Week 41</option></select>
+        <button type="button" class="dl-arrow" id="dd-next2" aria-label="Next week">&#8594;</button>
+      </div>
+    </div>
+    <ul class="dl-tiles" id="dd-weeks"><li data-week="4" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-04.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 4</b><small>a poppy seed</small><i class="dl-tile-flag"></i></button></li><li data-week="5" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-05.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 5</b><small>a sesame seed</small><i class="dl-tile-flag"></i></button></li><li data-week="6" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-06.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 6</b><small>a lentil</small><i class="dl-tile-flag"></i></button></li><li data-week="7" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-07.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 7</b><small>a blueberry</small><i class="dl-tile-flag"></i></button></li><li data-week="8" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-08.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 8</b><small>a raspberry</small><i class="dl-tile-flag"></i></button></li><li data-week="9" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-09.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 9</b><small>a cherry</small><i class="dl-tile-flag"></i></button></li><li data-week="10" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-10.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 10</b><small>a strawberry</small><i class="dl-tile-flag"></i></button></li><li data-week="11" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-11.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 11</b><small>a fig</small><i class="dl-tile-flag"></i></button></li><li data-week="12" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-12.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 12</b><small>a plum</small><i class="dl-tile-flag"></i></button></li><li data-week="13" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-13.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 13</b><small>a pea pod</small><i class="dl-tile-flag"></i></button></li><li data-week="14" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-14.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 14</b><small>a lemon</small><i class="dl-tile-flag"></i></button></li><li data-week="15" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-15.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 15</b><small>an apple</small><i class="dl-tile-flag"></i></button></li><li data-week="16" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-16.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 16</b><small>an avocado</small><i class="dl-tile-flag"></i></button></li><li data-week="17" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-17.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 17</b><small>a pear</small><i class="dl-tile-flag"></i></button></li><li data-week="18" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-18.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 18</b><small>a sweet potato</small><i class="dl-tile-flag"></i></button></li><li data-week="19" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-19.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 19</b><small>a mango</small><i class="dl-tile-flag"></i></button></li><li data-week="20" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-20.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 20</b><small>a banana</small><i class="dl-tile-flag"></i></button></li><li data-week="21" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-21.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 21</b><small>a carrot</small><i class="dl-tile-flag"></i></button></li><li data-week="22" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-22.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 22</b><small>a papaya</small><i class="dl-tile-flag"></i></button></li><li data-week="23" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-23.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 23</b><small>a grapefruit</small><i class="dl-tile-flag"></i></button></li><li data-week="24" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-24.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 24</b><small>an ear of corn</small><i class="dl-tile-flag"></i></button></li><li data-week="25" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-25.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 25</b><small>a cauliflower</small><i class="dl-tile-flag"></i></button></li><li data-week="26" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-26.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 26</b><small>a head of lettuce</small><i class="dl-tile-flag"></i></button></li><li data-week="27" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-27.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 27</b><small>a cabbage</small><i class="dl-tile-flag"></i></button></li><li data-week="28" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-28.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 28</b><small>an eggplant</small><i class="dl-tile-flag"></i></button></li><li data-week="29" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-29.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 29</b><small>a butternut squash</small><i class="dl-tile-flag"></i></button></li><li data-week="30" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-30.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 30</b><small>a large cabbage</small><i class="dl-tile-flag"></i></button></li><li data-week="31" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-31.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 31</b><small>a coconut</small><i class="dl-tile-flag"></i></button></li><li data-week="32" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-32.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 32</b><small>a napa cabbage</small><i class="dl-tile-flag"></i></button></li><li data-week="33" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-33.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 33</b><small>a pineapple</small><i class="dl-tile-flag"></i></button></li><li data-week="34" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-34.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 34</b><small>a cantaloupe</small><i class="dl-tile-flag"></i></button></li><li data-week="35" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-35.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 35</b><small>a honeydew melon</small><i class="dl-tile-flag"></i></button></li><li data-week="36" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-36.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 36</b><small>a head of romaine lettuce</small><i class="dl-tile-flag"></i></button></li><li data-week="37" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-37.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 37</b><small>a bunch of Swiss chard</small><i class="dl-tile-flag"></i></button></li><li data-week="38" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-38.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 38</b><small>a leek</small><i class="dl-tile-flag"></i></button></li><li data-week="39" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-39.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 39</b><small>a mini watermelon</small><i class="dl-tile-flag"></i></button></li><li data-week="40" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-40.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 40</b><small>a small pumpkin</small><i class="dl-tile-flag"></i></button></li><li data-week="41" hidden><button type="button" aria-pressed="false"><span class="dl-tile-disc"><img src="/assets/weeks/week-41.webp" alt="" width="128" height="128" loading="lazy"></span><b>Week 41</b><small>a small pumpkin</small><i class="dl-tile-flag"></i></button></li></ul>
+    <p class="dl-explore-cap" id="dd-cap" hidden></p>
+    <details class="dl-guides"><summary>All week guides (4 to 17)</summary><ul><li><a href="/pregnancy/week-by-week/4-weeks-pregnant/">Week 4</a></li><li><a href="/pregnancy/week-by-week/5-weeks-pregnant/">Week 5</a></li><li><a href="/pregnancy/week-by-week/6-weeks-pregnant/">Week 6</a></li><li><a href="/pregnancy/week-by-week/7-weeks-pregnant/">Week 7</a></li><li><a href="/pregnancy/week-by-week/8-weeks-pregnant/">Week 8</a></li><li><a href="/pregnancy/week-by-week/9-weeks-pregnant/">Week 9</a></li><li><a href="/pregnancy/week-by-week/10-weeks-pregnant/">Week 10</a></li><li><a href="/pregnancy/week-by-week/11-weeks-pregnant/">Week 11</a></li><li><a href="/pregnancy/week-by-week/12-weeks-pregnant/">Week 12</a></li><li><a href="/pregnancy/week-by-week/13-weeks-pregnant/">Week 13</a></li><li><a href="/pregnancy/week-by-week/14-weeks-pregnant/">Week 14</a></li><li><a href="/pregnancy/week-by-week/15-weeks-pregnant/">Week 15</a></li><li><a href="/pregnancy/week-by-week/16-weeks-pregnant/">Week 16</a></li><li><a href="/pregnancy/week-by-week/17-weeks-pregnant/">Week 17</a></li></ul></details>
+    <p class="dl-explore-links"><a href="/pregnancy/week-by-week/">Week by week overview</a></p>
+  </div>
+</section>
+
+<section class="dl-band dl-band-paper" aria-labelledby="tools-h">
+  <div class="dl-wrap dl-split">
+    <h2 class="dl-h2" id="tools-h">More date tools</h2>
+    <ul class="dl-rows">
+      <li><a href="/pregnancy/calendar/"><b>Pregnancy calendar</b><span>All 42 weeks with your dates. Print it, or add the key dates to your own calendar.</span></a></li>
+      <li><a href="/pregnancy/date-calculator/"><b>Pregnancy date calculator</b><span>What date will I be 20 weeks? How far along on a given day?</span></a></li>
+      <li><a href="/pregnancy/weeks-to-months/"><b>Weeks to months</b><span>How many months is 20 weeks? A converter and a full week 1 to 42 chart.</span></a></li>
+      <li><a href="/conception-calculator"><b>Conception date</b><span>Work back from a due date or last period to when conception likely happened.</span></a></li>
+      <li class="dl-rows-all"><a href="/calculators/"><b>All calculators</b></a></li>
     </ul>
-    <p class="pl-weekstrip-fine">Playful size comparisons &mdash; every baby grows at their own pace. <a href="/pregnancy/week-by-week/">Week by week &rarr;</a></p>
-  </section>
+  </div>
+</section>
 
-  <section class="pl-result hidden" id="dd-result" data-share-label="My due date" aria-labelledby="dd-result-h">
-    <p class="pl-result-eyebrow">
-      <span class="pl-result-eyebrow-rule" aria-hidden="true"></span>
-      <span class="pl-result-eyebrow-label"><strong>DueDateLab</strong> &mdash; Results &middot; Due Date</span>
-      <span class="pl-result-eyebrow-pip" title="Private, your inputs and results stay in your browser. Nothing is sent to a server.">
-        <span class="pl-result-eyebrow-pip-icon" aria-hidden="true">🔒</span> Private, runs in your browser
-      </span>
-    </p>
-    <h2 class="pl-result-h" id="dd-result-h">Your estimated due date</h2>
-    <span class="pl-result-day" id="dd-day"></span>
-    <output class="pl-result-big" id="dd-big" aria-live="polite" aria-atomic="true"></output>
-    <p class="pl-result-sub" id="dd-sub"></p>
-    <p class="pl-milestone hidden" id="dd-milestone" aria-live="polite"></p>
-    <div class="pl-result-stats">
-      <div class="pl-result-stat">
-        <span class="pl-result-stat-label">How far along</span>
-        <span class="pl-result-stat-value" id="dd-stat-along"></span>
-      </div>
-      <div class="pl-result-stat">
-        <span class="pl-result-stat-label">Trimester</span>
-        <span class="pl-result-stat-value" id="dd-stat-trimester"></span>
-      </div>
-      <div class="pl-result-stat">
-        <span class="pl-result-stat-label">Likely birth window</span>
-        <span class="pl-result-stat-value" id="dd-stat-term"></span>
-        <span class="pl-result-stat-sub">From 37 weeks 0 days to 42 weeks 0 days. Within it, full term is 39 weeks 0 days to 40 weeks 6 days; 37 to 38 weeks is early term and 41 weeks is late term.</span>
-      </div>
+<section class="dl-band dl-band-mint" aria-labelledby="trust-h">
+  <div class="dl-wrap">
+    <h2 class="dl-sr" id="trust-h">About this calculator</h2>
+    <div class="dl-trust">
+      <div><h3>Who made this</h3><p>DueDateLab is made by one independent creator, not a clinician, writing as <a href="/about#noa-lind">Noa Lind</a>, a pen name. Pages are drafted with AI tools and checked against the sources they cite.</p></div>
+      <div><h3>How dates are estimated</h3><p>The first day of your last period plus 280 days, adjusted for cycle length. Every week and trimester is counted from one starting point. <a href="/methodology/due-date-calculator">Formulas and test cases</a>.</p></div>
+      <div><h3>What stays on this device</h3><p>The dates you type are never sent anywhere. Nothing is saved unless you tick "Remember my dates", which keeps one due date in this browser for up to 300 days. <a href="/privacy">Privacy policy</a>.</p></div>
     </div>
-    <p class="pl-remember">
-      <label><input type="checkbox" id="dd-remember"> Remember my dates on this device</label>
-      <button type="button" class="pl-linkbtn hidden" id="dd-forget">Forget saved dates</button>
-      <span class="pl-remember-note">Off by default. If you tick it, your estimated due date is kept in this browser only, for up to 300 days, so the week-by-week pages can show your week. It is never sent anywhere.</span>
-    </p>
-    <div class="pl-weeknote hidden" id="dd-weeknote">
-      <div class="pl-weeknote-illo hidden" id="dd-weeknote-illo" aria-hidden="true"></div>
-      <div class="pl-weeknote-copy">
-        <h3 class="pl-weeknote-h">Your baby this week</h3>
-        <p class="pl-weeknote-p" id="dd-weeknote-p"></p>
-        <p class="pl-weeknote-fine">A playful size comparison &mdash; every baby grows at their own pace.</p>
+  </div>
+</section>
+
+<section class="dl-band dl-band-paper" aria-labelledby="faq-h">
+  <div class="dl-wrap dl-split dl-split-read">
+    <h2 class="dl-h2" id="faq-h">Questions and sources</h2>
+    <div>
+      <div class="dl-faq">
+        <details><summary>How accurate is a due date calculator?</summary><p>A due date calculated from your last period is an estimate. Few babies arrive exactly on the predicted day. Pregnancy normally lasts 37 to 42 weeks from the first day of the last period.<sup><a href="#source-2">[2]</a></sup> An early ultrasound, especially in the first trimester, is the most precise way to date a pregnancy and is what your clinician will usually rely on.<sup><a href="#source-1">[1]</a></sup></p></details>
+        <details><summary>What if my cycle is not 28 days?</summary><p>Enter your usual cycle length. A longer cycle shifts ovulation later, which moves the due date later by the same number of days; a shorter cycle moves it earlier. A 32-day cycle moves the due date 4 days later.</p></details>
+        <details><summary>Is a last-period date or an ultrasound more accurate?</summary><p>A first-trimester ultrasound is the most accurate way to establish gestational age.<sup><a href="#source-1">[1]</a></sup> Last-period dating is close when cycles are regular, but it can be off by a week or more when cycles vary. This calculator does not take scan measurements. If your care team has given you a due date from a scan, choose "Known due date" and enter it.</p></details>
+        <details><summary>What if I do not know my last period date?</summary><p>Use the conception option if you know when you conceived, or the known due date option if a clinician has already given you one. If you know neither, an early dating scan is the most reliable route.</p></details>
+      </div>
+      <div class="dl-sources">
+        <strong>Sources</strong>
+        <ol>
+          <li id="source-1"><a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG: Methods for Estimating the Due Date (Committee Opinion 700)</a></li>
+          <li id="source-2"><a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS: Due date calculator</a></li>
+          <li id="source-3"><a href="https://www.nichd.nih.gov/ncmhep/initiatives/know-your-terms/moms" target="_blank" rel="noopener">NICHD: Know Your Terms (early, full, late and post-term)</a></li>
+        </ol>
+        <p>This tool is for planning, not diagnosis. Confirm your due date with your midwife or doctor, and see <a href="/pregnancy/is-this-normal/">where to get medical advice</a>. Created by <a href="/about#noa-lind">Noa Lind, creator of DueDateLab</a>. Last updated <time datetime="2026-12-18">December 18, 2026</time>.</p>
       </div>
     </div>
-    <div class="pl-progress hidden" id="dd-progress" aria-hidden="true">
-      <div class="pl-progress-track"><div class="pl-progress-fill" id="dd-progress-fill"></div></div>
-      <div class="pl-progress-labels"><span>Dating start</span><span id="dd-progress-mid"></span><span>Due date</span></div>
-    </div>
-    <div class="pl-share">
-      <span class="pl-share-label">Share</span>
-      <button class="pl-share-btn" data-share-copy title="Copy link" aria-label="Copy link">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 13a5 5 0 007.54.54l3-3a5 5 0 00-7.07-7.07l-1.72 1.72"/><path d="M14 11a5 5 0 00-7.54-.54l-3 3a5 5 0 007.07 7.07l1.72-1.72"/></svg>
-      </button>
-      <a class="pl-share-btn" data-share-whatsapp title="WhatsApp" aria-label="WhatsApp"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 2.1.55 4.14 1.6 5.94L2 22l4.3-1.13a9.9 9.9 0 005.74 1.46h.01c5.46 0 9.9-4.45 9.9-9.9S17.5 2 12.04 2zm0 18.12c-1.65 0-3.28-.44-4.7-1.28l-.34-.2-3.57.94.95-3.48-.22-.36a8.2 8.2 0 01-1.25-4.37c0-4.53 3.68-8.22 8.22-8.22 2.2 0 4.26.85 5.82 2.42a8.18 8.18 0 012.41 5.81c0 4.54-3.68 8.22-8.22 8.22z"/></svg></a>
-      <a class="pl-share-btn" data-share-x title="Share on X" aria-label="Share on X"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2H21.5l-7.29 8.33L22.5 22h-6.6l-5.17-6.76L4.8 22H1.54l7.8-8.91L1.5 2h6.77l4.67 6.18L18.244 2zm-2.34 18h1.84L8.2 4H6.26l9.64 16z"/></svg></a>
-      <button class="pl-share-btn" data-share-image title="Save as PDF" aria-label="Save as PDF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></button>
-      <button class="pl-tryagain" id="dd-tryagain">Try again ↻</button>
-    </div>
-    <p class="pl-result-disclaimer">
-      Dates are estimates, not a diagnosis. Few babies arrive exactly on the predicted day. Pregnancy normally lasts about 37 to 42 weeks from the first day of the last menstrual period.
-    </p>
-  </section>
-
-  <section class="pl-result-visual hidden" id="dd-visual"
-           data-next-step-module="due-date-timeline"
-           data-tool="due-date">
-    <h2>Your pregnancy timeline</h2>
-    <p class="pl-visual-summary">
-      The timeline runs from the dating start (your due date minus 280 days) through the estimated fertile window and the three trimesters to the estimated due date. With a 28-day cycle the dating start is the first day of your last period.
-    </p>
-    <figure class="pl-timeline-figure" aria-labelledby="dd-tl-title" aria-describedby="dd-tl-desc">
-      <figcaption id="dd-tl-title">Estimated pregnancy timeline (40 weeks from the dating start)</figcaption>
-      <p id="dd-tl-desc" class="pl-sr-only" data-svg-desc></p>
-      <svg class="pl-viz-svg" viewBox="0 0 720 220" role="img"
-           aria-labelledby="dd-tl-svg-title dd-tl-svg-desc"
-           xmlns="http://www.w3.org/2000/svg">
-        <title id="dd-tl-svg-title">Pregnancy timeline</title>
-        <desc id="dd-tl-svg-desc">Timeline from last menstrual period through trimester ranges to the estimated due date, with the Today marker positioned on the current week and the term-context window 37&ndash;42 weeks.</desc>
-        <defs>
-          <radialGradient id="todayHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%"   stop-color="#EC0D5C" stop-opacity="0.35"/>
-            <stop offset="100%" stop-color="#EC0D5C" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect x="20" y="100" width="680" height="10" rx="5" fill="#E6EAF1"/>
-        <rect x="20"  y="100" width="221" height="10" rx="5" fill="#DCE4F1"/>
-        <rect x="258" y="100" width="221" height="10" rx="5" fill="#B9C7DD"/>
-        <rect x="496" y="100" width="204" height="10" rx="5" fill="#9DB1CD"/>
-        <g id="dd-svg-tri-titles" font-size="13" font-weight="600" fill="#1A2E4A" text-anchor="middle">
-          <text x="130" y="80">Trimester 1</text>
-          <text x="368" y="80">Trimester 2</text>
-          <text x="598" y="80">Trimester 3</text>
-        </g>
-        <g id="dd-svg-tri-weeks" font-size="11" fill="#5A6B82" text-anchor="middle">
-          <text x="130" y="96">Weeks 1&ndash;13</text>
-          <text x="368" y="96">Weeks 14&ndash;27</text>
-          <text x="598" y="96">Weeks 28&ndash;40</text>
-        </g>
-        <g id="dd-svg-fertile"></g>
-        <g id="dd-svg-lmp">
-          <circle cx="20" cy="105" r="7" fill="#1A2E4A"/>
-          <text x="20" y="40" font-size="13" font-weight="600" fill="#1A2E4A" text-anchor="start">Start</text>
-          <text id="dd-svg-lmp-date" x="20" y="56" font-size="11" fill="#5A6B82" text-anchor="start"></text>
-          <line x1="20" y1="60" x2="20" y2="98" stroke="#1A2E4A" stroke-width="1"/>
-        </g>
-        <g id="dd-svg-today" style="display:none;">
-          <circle id="dd-svg-today-halo" cx="0" cy="105" r="14" fill="url(#todayHalo)"/>
-          <circle id="dd-svg-today-ring" cx="0" cy="105" r="8" fill="none" stroke="#EC0D5C" stroke-width="1" stroke-opacity="0.4"/>
-          <circle id="dd-svg-today-dot"  cx="0" cy="105" r="4.5" fill="#EC0D5C"/>
-          <circle id="dd-svg-today-pulse" cx="0" cy="105" r="5" class="pl-today-pulse" aria-hidden="true"/>
-          <line   id="dd-svg-today-stem" x1="0" y1="60" x2="0" y2="89" stroke="#C00B4D" stroke-width="1"/>
-          <text   id="dd-svg-today-label" x="0" y="40" font-size="13" font-weight="700" fill="#C00B4D" text-anchor="middle">Today</text>
-          <text   id="dd-svg-today-weeks" x="0" y="56" font-size="11" fill="#5A6B82" text-anchor="middle"></text>
-        </g>
-        <g id="dd-svg-due">
-          <circle cx="700" cy="105" r="9" fill="#FFFFFF" stroke="#EC0D5C" stroke-width="3"/>
-          <text x="700" y="40" font-size="13" font-weight="700" fill="#1A2E4A" text-anchor="end">Due date</text>
-          <text id="dd-svg-due-date" x="700" y="56" font-size="11" fill="#5A6B82" text-anchor="end"></text>
-          <line x1="700" y1="60" x2="700" y2="96" stroke="#1A2E4A" stroke-width="1"/>
-        </g>
-      </svg>
-      <ul class="pl-timeline-legend" aria-label="How to read this">
-        <li><span class="swatch is-marker" aria-hidden="true"></span><span><strong>Dating start</strong>: your due date minus 280 days</span></li>
-        <li><span class="swatch is-today-halo" aria-hidden="true"></span><span><strong>Today (halo)</strong> &mdash; where you are now</span></li>
-        <li><span class="swatch is-fertile" aria-hidden="true"></span><span><strong>Trimester 1</strong></span></li>
-        <li><span class="swatch is-tri" aria-hidden="true"></span><span><strong>Trimester 2</strong></span></li>
-        <li><span class="swatch is-tri" style="background:#9DB1CD;" aria-hidden="true"></span><span><strong>Trimester 3</strong></span></li>
-        <li><span class="swatch is-due" aria-hidden="true"></span><span><strong>Due date (open ring)</strong> &mdash; estimate</span></li>
-      </ul>
-    </figure>
-    <details class="pl-chart-data-toggle" data-tool="due-date" data-module-label="due-date-timeline">
-      <summary>Show timeline as a table</summary>
-      <table class="pl-chart-data" id="dd-fallback-table">
-        <caption id="dd-fallback-caption">Estimated pregnancy timeline</caption>
-        <thead>
-          <tr><th scope="col">Phase</th><th scope="col">Weeks from dating start</th><th scope="col">Calendar range</th></tr>
-        </thead>
-        <tbody></tbody>
-      </table>
-    </details>
-    <p class="pl-method-note">
-      Method: Naegele's rule (LMP + 280 days), with cycle-length adjustment. See
-      <a href="/methodology/due-date-calculator" data-method-link data-tool="due-date">how this date is calculated</a>.
-    </p>
-  </section>
-
-  <section class="pl-next-steps-block hidden" id="dd-next-steps"
-           data-next-step-module="due-date-timeline"
-           data-tool="due-date"
-           aria-labelledby="dd-next-h">
-    <h2 class="pl-next-steps-h" id="dd-next-h">Where to next</h2>
-    <div class="pl-next-steps">
-      <a class="pl-next-step" href="/articles/first-trimester-week-by-week"
-         data-next-step-link data-card-kind="read-up"
-         data-module-label="due-date-timeline"
-         data-destination-path="/articles/first-trimester-week-by-week">
-        <span class="pl-next-step-kind">Read up</span>
-        <span class="pl-next-step-title">First Trimester Week by Week</span>
-        <span class="pl-next-step-lede">See what changes across weeks 1 to 13 and what usually comes next.</span>
-        <span class="pl-next-step-cta">Read <span class="arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="pl-next-step" href="/conception-calculator"
-         data-next-step-link data-card-kind="plan-ahead"
-         data-module-label="due-date-timeline"
-         data-destination-path="/conception-calculator">
-        <span class="pl-next-step-kind">Plan ahead</span>
-        <span class="pl-next-step-title">Conception Calculator</span>
-        <span class="pl-next-step-lede">Work backward from a due date or cycle timing to estimate a conception window.</span>
-        <span class="pl-next-step-cta">Open <span class="arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="pl-next-step" href="/methodology/due-date-calculator"
-         data-next-step-link data-card-kind="read-up"
-         data-module-label="due-date-timeline"
-         data-destination-path="/methodology/due-date-calculator">
-        <span class="pl-next-step-kind">Read up</span>
-        <span class="pl-next-step-title">How this due date is calculated</span>
-        <span class="pl-next-step-lede">Review the formula, assumptions, and source notes behind this estimate.</span>
-        <span class="pl-next-step-cta">Read <span class="arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
-      <a class="pl-next-step" id="dd-w2m-link" href="/pregnancy/weeks-to-months/"
-         data-next-step-link data-card-kind="convert"
-         data-module-label="due-date-timeline"
-         data-destination-path="/pregnancy/weeks-to-months/"
-         data-w2m-deep-link="hub">
-        <span class="pl-next-step-kind">Convert</span>
-        <span class="pl-next-step-title">How many months am I?</span>
-        <span class="pl-next-step-lede">Convert your gestational age to four-week pregnancy months and a calendar comparison.</span>
-        <span class="pl-next-step-cta">Open <span class="arrow" aria-hidden="true">&rarr;</span></span>
-      </a>
-    </div>
-  </section>
-
-
-  <section class="pl-explain">
-    <h2>How this works</h2>
-    <p>Pregnancies are dated from the first day of your last menstrual period (LMP), not from conception. The standard due date estimate is <b>280 days</b> (40 weeks) from LMP, or about 266 days from <a href="/conception-calculator">conception</a>. This rule (<i>Naegele's rule</i>) is the standard dating estimate. The calculator adjusts it for cycle length only; it does not take scan measurements.<sup class="pl-cite"><a href="#source-1" aria-label="Source 1: ACOG Committee Opinion 700, Methods for Estimating the Due Date">[1]</a></sup></p>
-    <p>If your cycle is longer or shorter than 28 days, we adjust: a 32-day cycle pushes conception 4 days later, which moves the due date 4 days later too. Few babies arrive exactly on the predicted date. Pregnancy normally lasts 37 to 42 weeks from the first day of the last period.<sup class="pl-cite"><a href="#source-2" aria-label="Source 2: NHS Due date calculator">[2]</a></sup></p>
-    <h2>When to see a clinician</h2>
-    <p>This tool is for planning, not diagnosis. Confirm your due date with your OB or midwife. An early ultrasound is the most accurate way to date a pregnancy.<sup class="pl-cite"><a href="#source-1" aria-label="Source 1: ACOG Committee Opinion 700, Methods for Estimating the Due Date">[1]</a></sup> After the baby arrives, our <a href="/baby-percentile">Baby Percentile Calculator</a> can help put weight and length measurements in context.</p>
-    <p>Read more: <a href="/articles/due-date-vs-conception-date">Due Date vs Conception Date</a> and <a href="/articles/first-trimester-week-by-week">First Trimester Week by Week</a>.</p>
-  </section>
-  <aside class="pl-sources">
-    <h3>Sources</h3>
-    <ol>
-      <li id="source-1"><a href="https://www.acog.org/clinical/clinical-guidance/committee-opinion/articles/2017/05/methods-for-estimating-the-due-date" target="_blank" rel="noopener">ACOG: Methods for Estimating the Due Date (Committee Opinion 700)</a></li>
-      <li id="source-2"><a href="https://www.nhs.uk/pregnancy/finding-out/due-date-calculator/" target="_blank" rel="noopener">NHS: Due date calculator</a></li>
-    </ol>
-    <p class="pl-source-note">Naegele's rule: 280 days from the first day of the last menstrual period. Few babies arrive exactly on the predicted date. Pregnancy normally lasts 37 to 42 weeks from the first day of the last period.</p>
-  </aside>
-  <section class="pl-faq" aria-labelledby="faq-heading" style="margin:28px 0 12px;border-top:1px solid #E4E8F1;padding-top:22px;">
-    <h2 id="faq-heading" style="font-size:22px;font-weight:700;color:#1A2E4A;margin:0 0 6px;letter-spacing:-0.2px;">Frequently asked questions</h2>
-    <h3 style="font-size:18px;font-weight:600;color:#1A2E4A;margin:20px 0 6px;line-height:1.35;">How accurate is a due date calculator?</h3>
-    <p style="font-size:15px;color:#1A2E4A;line-height:1.6;margin:0;">A due date calculated from your last menstrual period is an estimate. Few babies arrive exactly on the predicted day. Pregnancy normally lasts 37 to 42 weeks from the first day of the last period.<sup class="pl-cite"><a href="#source-2" aria-label="Source 2: NHS Due date calculator">[2]</a></sup> An early ultrasound, especially in the first trimester, is the most precise way to date a pregnancy and is what your clinician will usually rely on.<sup class="pl-cite"><a href="#source-1" aria-label="Source 1: ACOG Committee Opinion 700, Methods for Estimating the Due Date">[1]</a></sup></p>
-    <h3 style="font-size:18px;font-weight:600;color:#1A2E4A;margin:20px 0 6px;line-height:1.35;">When should I calculate my due date?</h3>
-    <p style="font-size:15px;color:#1A2E4A;line-height:1.6;margin:0;">You can calculate as soon as you know the first day of your last period or your estimated conception date. A clinician will usually confirm or adjust the date at your first prenatal visit using an ultrasound, which is why your pregnancy app and your chart may show slightly different dates early on.</p>
-    <h3 style="font-size:18px;font-weight:600;color:#1A2E4A;margin:20px 0 6px;line-height:1.35;">What if my cycle isn't 28 days?</h3>
-    <p style="font-size:15px;color:#1A2E4A;line-height:1.6;margin:0;">Our calculator lets you enter your cycle length. A longer cycle shifts ovulation and conception later, which moves the due date later by the same number of days. A shorter cycle moves it earlier. The adjustment matters most when your cycle is more than a few days off from 28.</p>
-    <h3 style="font-size:18px;font-weight:600;color:#1A2E4A;margin:20px 0 6px;line-height:1.35;">Is LMP or ultrasound more accurate for dating?</h3>
-    <p style="font-size:15px;color:#1A2E4A;line-height:1.6;margin:0;">A first-trimester ultrasound is the most accurate way to establish or confirm gestational age. LMP-based dating is close when cycles are regular, but it can be off by a week or more when cycles vary or ovulation was unusually early or late. The threshold for switching to ultrasound dating depends on gestational age and follows banded thresholds that vary from roughly 5 days in the first trimester to 21 days near term.<sup class="pl-cite"><a href="#source-1" aria-label="Source 1: ACOG Committee Opinion 700, Methods for Estimating the Due Date">[1]</a></sup> See our <a href="/methodology/due-date-calculator" style="color:#EC0D5C;">methodology page</a> for the full table.</p>
-    <h3 style="font-size:18px;font-weight:600;color:#1A2E4A;margin:20px 0 6px;line-height:1.35;">Can my due date change later in pregnancy?</h3>
-    <p style="font-size:15px;color:#1A2E4A;line-height:1.6;margin:0;">Clinical guidance generally keeps the first-trimester due date once it is set, because early ultrasounds are more precise than later ones. After about 14 weeks, fetal size varies more between healthy pregnancies, so a later ultrasound is rarely used to reassign the due date unless no earlier dating exists.</p>
-    <h3 style="font-size:18px;font-weight:600;color:#1A2E4A;margin:20px 0 6px;line-height:1.35;">What if I don't know my last period date?</h3>
-    <p style="font-size:15px;color:#1A2E4A;line-height:1.6;margin:0;">Use the conception date option if you know when you conceived, or the due date option if a clinician has already given you one. If none of these are known, an early dating ultrasound is the most reliable path and will produce an estimate within a few days either way.</p>
-  </section>
-<section class="pl-related">
-    <h2 class="pl-related-h">Related tools and reading</h2>
-    <div class="pl-related-grid c4">
-      <a class="pl-related-card" href="/chinese-gender-chart"><div class="pl-related-title">Chinese Gender Chart</div><p class="pl-related-desc">Boy or girl? Lunar-age novelty chart.</p></a>
-      <a class="pl-related-card" href="/sleep-needs-by-age"><div class="pl-related-title">Sleep Needs by Age</div><p class="pl-related-desc">AAP-recommended sleep, 0–18y.</p></a>
-      <a class="pl-related-card" href="/baby-percentile"><div class="pl-related-title">Baby Percentile</div><p class="pl-related-desc">WHO growth standards for weight &amp; length.</p></a>
-      <a class="pl-related-card" href="/conception-calculator"><div class="pl-related-title">Conception Calculator</div><p class="pl-related-desc">When did you conceive? 4 ways to estimate.</p></a>
-    </div>
-  </section>
+  </div>
+</section>
 </main>
 
-<footer class="pl-footer" role="contentinfo"><div class="pl-footer-grid"><div class="pl-footer-col pl-footer-brand"><a class="ddl-logo pl-logo pl-footer-logo" href="/" aria-label="DueDateLab home" data-pl-logo><svg class="ddl-logo-mark" width="32" height="32" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle cx="50" cy="14" r="6" fill="#EC0D5C"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg><span>DueDate<em>Lab</em></span></a><p>Free, private, evidence-based pregnancy and parenting calculators.</p><p class="legal">© 2026 DueDateLab. Not medical advice.</p></div><div class="pl-footer-col"><h4>Calculators</h4><ul><li><a href="/" data-footer-section="calculators" aria-current="page">Due Date Calculator</a></li><li><a href="/period-calculator" data-footer-section="calculators">Period Calculator</a></li><li><a href="/ovulation-calculator" data-footer-section="calculators">Ovulation Calculator</a></li><li><a href="/conception-calculator" data-footer-section="calculators">Conception Calculator</a></li><li><a href="/chinese-gender-chart" data-footer-section="calculators">Chinese Gender Chart</a></li><li><a href="/baby-percentile" data-footer-section="calculators">Baby Percentile Calculator</a></li><li><a href="/sleep-needs-by-age" data-footer-section="calculators">Sleep Needs by Age</a></li></ul><a href="/calculators/" class="pl-footer-cta" data-footer-section="calculators">All Calculators <svg class="icon" width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2.5 7h9M8 3.5 11.5 7 8 10.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div><div class="pl-footer-col"><h4>Pregnancy</h4><ul><li><a href="/pregnancy/week-by-week/" data-footer-section="pregnancy">Pregnancy Week by Week</a></li><li><a href="/pregnancy/weeks-to-months/" data-footer-section="pregnancy">Weeks to Months Calculator</a></li><li><a href="/articles/first-trimester-week-by-week" data-footer-section="pregnancy">First Trimester Week by Week</a></li><li><a href="/articles/due-date-vs-conception-date" data-footer-section="pregnancy">Due Date vs Conception Date</a></li><li><a href="/articles/chinese-gender-chart-accuracy" data-footer-section="pregnancy">Chinese Gender Chart Accuracy</a></li><li><a href="/pregnancy/is-this-normal/" data-footer-section="pregnancy">Where to Get Medical Advice</a></li></ul></div><div class="pl-footer-col"><h4>Baby &amp; Child</h4><ul><li><a href="/articles/baby-percentile-explained" data-footer-section="baby-child">Baby Percentile Explained</a></li><li><a href="/articles/sleep-regressions-by-month" data-footer-section="baby-child">Sleep Regressions by Month</a></li><li><a href="/articles/4-month-sleep-regression" data-footer-section="baby-child">4 Month Sleep Regression</a></li><li><a href="/articles/8-month-sleep-regression" data-footer-section="baby-child">8 Month Sleep Regression</a></li></ul></div><div class="pl-footer-col"><h4>Reference</h4><ul><li><a href="/articles/generations-by-year" data-footer-section="reference">Generations by Year</a></li><li><a href="/articles/" data-footer-section="reference">All articles</a></li><li><a href="/methodology/" data-footer-section="reference">Methodology</a></li></ul></div><div class="pl-footer-col"><h4>Company</h4><ul><li><a href="/about" data-footer-section="company">About</a></li><li><a href="/privacy" data-footer-section="company">Privacy</a></li><li><a href="/terms" data-footer-section="company">Terms</a></li><li><a href="/disclaimer" data-footer-section="company">Disclaimer</a></li><li><a href="/contact" data-footer-section="company">Contact</a></li></ul></div></div><div class="pl-footer-bottom"><span>Privacy-first tools, informational only, <a href="/disclaimer">not medical advice</a>.</span><span>Made with care.</span></div><div class="pl-cookie" data-cookie role="region" aria-label="Cookie consent"><div class="pl-cookie-text">We use analytics cookies to measure traffic, only if you accept. Your calculator dates are never collected. See our <a href="/privacy" style="color:#EC0D5C">Privacy Policy</a>.</div><button class="pl-cookie-btn" data-cookie-dismiss type="button">Decline</button><button class="pl-cookie-btn accept" data-cookie-dismiss type="button">Accept</button></div></footer>
+<!-- ddl:footer --><footer class="dl-footer"><div class="dl-wrap dl-footer-in"><div><a class="dl-logo" href="/" aria-label="DueDateLab home"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle class="dl-logo-dot" cx="50" cy="14" r="7"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg><span>DueDate<em>Lab</em></span></a><p>A private pregnancy calendar and calculators. No account, and your dates are calculated on your device.</p><p>Made by one independent creator, not a clinician. <a href="/about">About DueDateLab</a>.</p></div><div><h2>Calculators</h2><ul><li><a href="/">Due Date Calculator</a></li><li><a href="/pregnancy/calendar/">Pregnancy Calendar</a></li><li><a href="/pregnancy/date-calculator/">Pregnancy Date Calculator</a></li><li><a href="/pregnancy/weeks-to-months/">Weeks to Months</a></li><li><a href="/conception-calculator">Conception Calculator</a></li><li><a href="/ovulation-calculator">Ovulation Calculator</a></li><li><a href="/period-calculator">Period Calculator</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div><h2>Pregnancy</h2><ul><li><a href="/pregnancy/week-by-week/">Week by week</a></li><li><a href="/articles/">Articles</a></li><li><a href="/methodology/">How the calculators work</a></li><li><a href="/pregnancy/is-this-normal/">Where to get medical advice</a></li></ul></div><div><h2>DueDateLab</h2><ul><li><a href="/about">About</a></li><li><a href="/editorial-policy">Editorial policy</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="/contact">Contact</a></li></ul></div></div><div class="dl-wrap dl-footer-base">&copy; 2026 DueDateLab. Information for planning, not medical advice. For anything about your health, contact your midwife, doctor or <a href="/pregnancy/is-this-normal/">local services</a>.</div><div class="pl-cookie" data-cookie role="region" aria-label="Cookie consent"><div class="pl-cookie-text">We use analytics cookies to measure traffic, only if you accept. Your calculator dates are never collected. See our <a href="/privacy">Privacy Policy</a>.</div><button class="pl-cookie-btn" data-cookie-dismiss type="button">Decline</button><button class="pl-cookie-btn accept" data-cookie-dismiss type="button">Accept</button></div></footer><!-- /ddl:footer -->
 
 
-<script src="/assets/app.js?v=21"></script>
+<script src="/assets/app.js?v=22"></script>
 <script src="/assets/pregnancy-core.js?v=1"></script>
-<script src="/assets/duedate.js?v=17b"></script>
+<script src="/assets/duedate.js?v=20"></script>
+<script src="/assets/ddl.js?v=3" defer></script>
 </body>
 </html>

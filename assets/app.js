@@ -342,7 +342,7 @@
       }
     });
   };
-})();/* DueDateLab — nav interactions (v2)
+})();/* DueDateLab, nav interactions (v2)
  * W3C Disclosure Navigation pattern:
  *   - Hover + click + Enter/Space toggles
  *   - Esc closes and returns focus to controlling button
