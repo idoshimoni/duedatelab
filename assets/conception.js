@@ -222,7 +222,8 @@
       var lmpVal = form.elements['lmp'].value;
       if (!lmpVal) { errMsg.textContent = 'Pick the first day of your last period.'; return; }
       lmp = new Date(lmpVal + 'T00:00:00');
-      cycle = parseInt(form.elements['cycle'].value, 10) || 28;
+      cycle = Number(form.elements['cycle'].value);
+      if (!(cycle % 1 === 0 && cycle >= 21 && cycle <= 45)) { errMsg.textContent = 'Cycle length should be a whole number between 21 and 45 days.'; return; }
       conception = PL.addDays(lmp, 14 + (cycle - 28));
       dueDate = PL.addDays(lmp, 280 + (cycle - 28));
     } else if (mode === 'us') {

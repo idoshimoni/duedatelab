@@ -1929,3 +1929,10 @@ article.pl-legal .pl-card-hero { margin: 0 0 18px; }
   .pl-weekglance { gap: 12px; }
   .pl-weekglance img, .pl-weekglance video { width: 84px; height: 84px; }
 }
+
+/* Opt-in "remember my dates" control (2026-12). */
+.pl-remember { margin: 16px 0 0; font-size: 15px; line-height: 1.5; color: var(--text); }
+.pl-remember label { font-weight: 600; display: inline-flex; align-items: center; gap: 8px; cursor: pointer; }
+.pl-remember input { width: 18px; height: 18px; accent-color: var(--crimson); }
+.pl-remember-note { display: block; margin-top: 4px; font-size: 14px; color: var(--text-soft); }
+.pl-linkbtn { background: none; border: 0; padding: 0; margin-left: 12px; font: inherit; font-size: 14px; color: var(--crimson-dark); text-decoration: underline; cursor: pointer; }

@@ -11,7 +11,6 @@
   var result = document.getElementById('dd-result');
   var visual = document.getElementById('dd-visual');
   var nextSteps = document.getElementById('dd-next-steps');
-  var affiliate = document.getElementById('dd-affiliate');
 
   // due_date_result_shown one-shot guard, per round-3.5 research-AI
   // review 2026-04-28 (Q2b must-fix). Fires once per page load on the
@@ -87,8 +86,8 @@
     33: ['a pineapple', 'Sweet weeks, big growth.'],
     34: ['a cantaloupe', 'Closer every day.'],
     35: ['a honeydew melon', 'Single-digit weeks remaining.'],
-    36: ['a head of romaine lettuce', 'Almost full term.'],
-    37: ['a bunch of Swiss chard', 'Full term is close. Baby could arrive any week now.'],
+    36: ['a head of romaine lettuce', 'Nearly at term.'],
+    37: ['a bunch of Swiss chard', 'Early term. Baby could arrive any week now.'],
     38: ['a leek', 'Any day now. Rest when you can.'],
     39: ['a mini watermelon', 'So close. Your bag, your plan, your people — ready.'],
     40: ['a small pumpkin', 'Due week. Few babies keep to the schedule, and that is normal.'],
@@ -104,7 +103,8 @@
       if (inRange) {
         if (weeks >= 41) badge = 'Past your due date — hang in there';
         else if (weeks >= 40) badge = '🎉 Due any day now';
-        else if (weeks >= 37) badge = 'Full term — almost there';
+        else if (weeks >= 39) badge = 'Full term';
+        else if (weeks >= 37) badge = 'Early term, almost there';
         else if (weeks >= 28) badge = 'Third trimester — the home stretch';
         else if (weeks >= 21) badge = 'Past halfway — ' + Math.max(0, daysToGo) + ' days to go';
         else if (weeks === 20) badge = '🎉 Halfway there';
@@ -116,7 +116,7 @@
     }
 
     if (weeknoteEl && weeknoteP) {
-      var note = inRange ? WEEK_NOTES[Math.min(41, weeks)] : null;
+      var note = (inRange && weeks >= 4 && weeks <= 41) ? WEEK_NOTES[weeks] : null;
       if (note && weeks >= 4) {
         weeknoteP.textContent = 'Around week ' + weeks + ', your baby is about the size of ' +
           note[0] + '. ' + note[1];
@@ -174,14 +174,31 @@
     fieldDd.classList.toggle('hidden', m !== 'duedate');
     if (cycleInput) cycleInput.parentElement.classList.toggle('hidden', m !== 'lmp');
   }
-  modeInputs.forEach(function (r) { r.addEventListener('change', function () { setMode(r.value); }); });
-  setMode('lmp');
+  var shownMode = 'lmp';
+  var _setMode = setMode;
+  setMode = function (m) { shownMode = m; _setMode(m); };
+  function checkedMode() {
+    var c = form.querySelector('input[name="mode"]:checked');
+    return c ? c.value : 'lmp';
+  }
+  /* The browser can restore a different radio and old field values after
+     Back or Forward without firing a change event. The visible fields must
+     always follow the radio that is actually checked. */
+  function syncMode() { if (checkedMode() !== shownMode) { setMode(checkedMode()); return true; } return false; }
+  modeInputs.forEach(function (r) { r.addEventListener('change', function () { setMode(checkedMode()); invalidate(); }); });
+  form.addEventListener('input', function (e) { if (e.target && e.target.name !== 'mode' && e.target.id !== 'dd-remember') invalidate(); });
+  function invalidate() { errMsg.textContent = ''; hideResultBlocks(); }
+  setMode(checkedMode());
+  window.addEventListener('pageshow', function () {
+    syncMode();
+    setTimeout(syncMode, 0);
+    setTimeout(syncMode, 250);
+  });
 
   function hideResultBlocks() {
     if (result) result.classList.add('hidden');
     if (visual) visual.classList.add('hidden');
     if (nextSteps) nextSteps.classList.add('hidden');
-    if (affiliate) affiliate.classList.add('hidden');
   }
 
   function setX(ids, x, attr) {
@@ -236,7 +253,7 @@
       }
     }
 
-    /* Q2 (2026-07-04, Ido screenshot report): when the Today stem lands
+    /* Q2 (2026-07-04, owner screenshot report): when the Today stem lands
        near a trimester label center, the stem strikes through the label
        text (e.g. 20w0d vs "Trimester 2" at x=368). Nudge that
        trimester's title + weeks text away from the stem; reset all
@@ -259,8 +276,8 @@
     var srDesc = document.querySelector('#dd-tl-desc');
     if (srDesc) {
       srDesc.textContent =
-        'Horizontal timeline. From left to right: LMP marker (' + PL.formatDate(lmp) + '), ' +
-        'estimated fertile window in weeks 2 to 3, trimester 1 (weeks 1-13), ' +
+        'Horizontal timeline. From left to right: dating start, the due date minus 280 days (' + PL.formatDate(lmp) + '), ' +
+        'estimated fertile window in weeks 2 to 3, trimester 1 (weeks 0-13), ' +
         'trimester 2 (weeks 14-27), trimester 3 (weeks 28-40), and estimated due date (' +
         PL.formatDate(dueDate) + ')' +
         (daysPreg >= 0 && daysPreg <= 280 ? '. Today marker positioned at ' + weeks + ' weeks ' + days + ' days.' : '.');
@@ -271,21 +288,72 @@
     var lmp = data.lmp, dueDate = data.dueDate, cycle = data.cycle;
     var tbody = document.querySelector('#dd-fallback-table tbody');
     if (!tbody) return;
-    var conceptionStart = PL.addDays(lmp, 14 + (cycle - 28) - 3);
-    var conceptionEnd   = PL.addDays(lmp, 14 + (cycle - 28) + 3);
-    var t1End   = PL.addDays(lmp, 13 * 7 - 1);
-    var t2Start = PL.addDays(lmp, 13 * 7);
-    var t2End   = PL.addDays(lmp, 27 * 7 - 1);
-    var t3Start = PL.addDays(lmp, 27 * 7);
+    /* Derived once from the estimated conception date (due date minus
+       266 days), so all three input methods give the same window. */
+    var conceptionStart = PL.addDays(data.conception, -3);
+    var conceptionEnd   = PL.addDays(data.conception, 3);
+    var t1End   = PL.addDays(lmp, 14 * 7 - 1);
+    var t2Start = PL.addDays(lmp, 14 * 7);
+    var t2End   = PL.addDays(lmp, 28 * 7 - 1);
+    var t3Start = PL.addDays(lmp, 28 * 7);
     tbody.innerHTML =
-      '<tr><td>LMP</td><td>0</td><td>' + PL.shortDate(lmp) + '</td></tr>' +
+      '<tr><td>Dating start (due date minus 280 days)</td><td>0</td><td>' + PL.shortDate(lmp) + '</td></tr>' +
       '<tr><td>Estimated fertile window</td><td>2–3</td><td>' + PL.shortDate(conceptionStart) + ' – ' + PL.shortDate(conceptionEnd) + '</td></tr>' +
-      '<tr><td>Trimester 1</td><td>1–13</td><td>' + PL.shortDate(lmp) + ' – ' + PL.shortDate(t1End) + '</td></tr>' +
+      '<tr><td>Trimester 1</td><td>0–13</td><td>' + PL.shortDate(lmp) + ' – ' + PL.shortDate(t1End) + '</td></tr>' +
       '<tr><td>Trimester 2</td><td>14–27</td><td>' + PL.shortDate(t2Start) + ' – ' + PL.shortDate(t2End) + '</td></tr>' +
       '<tr><td>Trimester 3</td><td>28–40</td><td>' + PL.shortDate(t3Start) + ' – ' + PL.shortDate(dueDate) + '</td></tr>' +
       '<tr><td>Estimated due date</td><td>40</td><td>' + PL.shortDate(dueDate) + '</td></tr>';
     var caption = document.getElementById('dd-fallback-caption');
-    if (caption) caption.textContent = 'Estimated pregnancy timeline (40 weeks from LMP, ' + PL.shortDate(lmp) + ', ' + cycle + '-day cycle)';
+    if (caption) caption.textContent = 'Estimated pregnancy timeline (40 weeks from the dating start, ' + PL.shortDate(lmp) + ')';
+  }
+
+  /* Optional, opt-in saving (2026-12). Nothing is stored unless the
+     reader ticks "Remember my dates on this device". What is stored is
+     one small record in this browser only: the estimated due date and
+     the day it was saved. It expires after 300 days, is never sent
+     anywhere, and "Forget" removes it. The pre-December key that was
+     written without asking is deleted on load. */
+  var ANCHOR_KEY = 'ddl_anchor_v1';
+  var lastEddIso = null;
+  var rememberBox = document.getElementById('dd-remember');
+  var forgetBtn = document.getElementById('dd-forget');
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  lsDel('ddl_lmp');
+  function readAnchor() {
+    try {
+      var a = JSON.parse(lsGet(ANCHOR_KEY) || 'null');
+      if (!a || a.v !== 1 || !window.DDLCore.isIso(a.edd) || !window.DDLCore.isIso(a.savedAt)) return null;
+      if (window.DDLCore.diffDays(window.DDLCore.todayIso(), a.savedAt) >= 300) { lsDel(ANCHOR_KEY); return null; }
+      return a;
+    } catch (e) { return null; }
+  }
+  function syncRemember() {
+    if (!rememberBox) return;
+    if (rememberBox.checked && lastEddIso) {
+      var ok = lsSet(ANCHOR_KEY, JSON.stringify({ v: 1, edd: lastEddIso, savedAt: window.DDLCore.todayIso() }));
+      if (!ok) {
+        rememberBox.checked = false;
+        var note = document.querySelector('.pl-remember-note');
+        if (note) note.textContent = 'This browser is blocking storage, so your dates cannot be saved here. The calculator still works; nothing was stored.';
+      }
+    } else if (!rememberBox.checked) {
+      lsDel(ANCHOR_KEY);
+    }
+    if (forgetBtn) forgetBtn.classList.toggle('hidden', !readAnchor());
+  }
+  if (rememberBox) {
+    rememberBox.checked = !!readAnchor();
+    rememberBox.addEventListener('change', syncRemember);
+  }
+  if (forgetBtn) {
+    forgetBtn.classList.toggle('hidden', !readAnchor());
+    forgetBtn.addEventListener('click', function () {
+      lsDel(ANCHOR_KEY);
+      if (rememberBox) rememberBox.checked = false;
+      forgetBtn.classList.add('hidden');
+    });
   }
 
   form.addEventListener('submit', function (e) {
@@ -294,39 +362,48 @@
     // Reset all panels before validation so a previous result doesn't linger.
     hideResultBlocks();
 
-    var mode = form.querySelector('input[name="mode"]:checked').value;
-    var dueDate, conception, lmp;
-    var today = new Date(); today.setHours(0, 0, 0, 0);
+    if (syncMode()) {
+      errMsg.textContent = 'The form was restored by your browser. Check the date shown, then calculate again.';
+      return;
+    }
+    var mode = checkedMode();
+    var C = window.DDLCore;
+    var eddIso = null, enteredLmpIso = null, enteredConcIso = null;
     var cycle = 28;
 
     if (mode === 'lmp') {
-      var lmpVal = form.elements['lmp'].value;
-      if (!lmpVal) { errMsg.textContent = 'Pick the first day of your last period.'; return; }
-      lmp = new Date(lmpVal + 'T00:00:00');
-      cycle = parseInt(cycleInput.value, 10) || 28;
-      if (cycle < 20 || cycle > 45) { errMsg.textContent = 'Cycle length should be between 20 and 45 days.'; return; }
-      dueDate = PL.addDays(lmp, 280 + (cycle - 28));
-      conception = PL.addDays(lmp, 14 + (cycle - 28));
+      enteredLmpIso = form.elements['lmp'].value;
+      if (!enteredLmpIso) { errMsg.textContent = 'Pick the first day of your last period.'; return; }
+      cycle = Number(cycleInput.value);
+      if (!C.validCycle(cycle)) { errMsg.textContent = 'Cycle length should be a whole number between 21 and 45 days.'; return; }
+      eddIso = C.eddFromLmp(enteredLmpIso, cycle);
     } else if (mode === 'conception') {
-      var cVal = form.elements['conception'].value;
-      if (!cVal) { errMsg.textContent = 'Pick an estimated conception date.'; return; }
-      conception = new Date(cVal + 'T00:00:00');
-      dueDate = PL.addDays(conception, 266);
-      lmp = PL.addDays(conception, -14);
+      enteredConcIso = form.elements['conception'].value;
+      if (!enteredConcIso) { errMsg.textContent = 'Pick an estimated conception date.'; return; }
+      eddIso = C.eddFromConception(enteredConcIso);
     } else {
-      var dVal = form.elements['duedate'].value;
-      if (!dVal) { errMsg.textContent = 'Pick your due date.'; return; }
-      dueDate = new Date(dVal + 'T00:00:00');
-      conception = PL.addDays(dueDate, -266);
-      lmp = PL.addDays(dueDate, -280);
+      eddIso = form.elements['duedate'].value;
+      if (!eddIso) { errMsg.textContent = 'Pick your due date.'; return; }
+      if (isNaN(C.toDayNum(eddIso))) eddIso = null;
     }
 
-    if (isNaN(dueDate)) { errMsg.textContent = 'That date doesn’t look right.'; return; }
+    if (!eddIso) { errMsg.textContent = 'That date doesn\u2019t look right.'; return; }
 
-    var daysPreg = PL.diffDays(today, lmp);
-    var weeks = Math.floor(Math.max(0, daysPreg) / 7);
-    var days = Math.max(0, daysPreg) - weeks * 7;
-    var trimester = weeks < 13 ? 1 : (weeks < 27 ? 2 : 3);
+    /* One convention for every derived value: the dating origin is the
+       estimated due date minus 280 days (see pregnancy-core.js). With a
+       cycle other than 28 days this differs from the entered last period,
+       which is shown only as the reader's own input. */
+    var st = C.status(eddIso, C.todayIso());
+    var ms = C.milestones(eddIso);
+    var dueDate = C.localDate(eddIso);
+    var lmp = C.localDate(ms.origin);
+    var conception = C.localDate(ms.estimatedConception);
+    var today = C.localDate(C.todayIso());
+    var daysPreg = st.days;
+    var weeks = st.weeks;
+    var days = st.day;
+    var trimester = st.trimester || 1;
+    lastEddIso = eddIso;
 
     /* Render — populate new structure (R15: all values computed from current
        inputs, no frozen mock dates). */
@@ -335,11 +412,11 @@
 
     if (resultSub) {
       if (mode === 'lmp') {
-        resultSub.textContent = 'Based on a ' + PL.formatDate(lmp) + ' LMP and a ' + cycle + '-day cycle.';
+        resultSub.textContent = 'Based on a last period starting ' + PL.formatDate(C.localDate(enteredLmpIso)) + ' and a ' + cycle + '-day cycle.';
       } else if (mode === 'conception') {
-        resultSub.textContent = 'Based on an estimated conception date of ' + PL.formatDate(conception) + ' (LMP estimated as ' + PL.shortDate(lmp) + ').';
+        resultSub.textContent = 'Based on an estimated conception date of ' + PL.formatDate(C.localDate(enteredConcIso)) + '.';
       } else {
-        resultSub.textContent = 'Based on a known due date of ' + PL.formatDate(dueDate) + ' (LMP estimated as ' + PL.shortDate(lmp) + ').';
+        resultSub.textContent = 'Based on the due date you entered.';
       }
     }
 
@@ -364,25 +441,14 @@
        and bucket the deep-link as 'leaf' (no week suffix). */
     var w2mLink = document.getElementById('dd-w2m-link');
     if (w2mLink) {
-      var displayedWeek = Math.max(1, weeks);
-      if (daysPreg < 0 || daysPreg > 294 || displayedWeek > 42) {
-        w2mLink.setAttribute('href', '/pregnancy/weeks-to-months/');
-        w2mLink.setAttribute('data-destination-path', '/pregnancy/weeks-to-months/');
-        w2mLink.setAttribute('data-w2m-deep-link', 'hub');
-      } else {
-        var leafHref = '/pregnancy/weeks-to-months/' + displayedWeek + '/';
-        w2mLink.setAttribute('href', leafHref);
-        // Analytics: generic placeholder, never the user-derived week.
-        w2mLink.setAttribute('data-destination-path', '/pregnancy/weeks-to-months/week/');
-        w2mLink.setAttribute('data-w2m-deep-link', 'leaf');
-      }
+      w2mLink.setAttribute('href', '/pregnancy/weeks-to-months/');
+      w2mLink.setAttribute('data-destination-path', '/pregnancy/weeks-to-months/');
     }
     if (statTri) statTri.textContent = (daysPreg < 0) ? '—' : ('Trimester ' + trimester);
 
     if (statTerm) {
-      var term37 = PL.addDays(lmp, 37 * 7);
-      var term42 = PL.addDays(lmp, 42 * 7 - 1);
-      statTerm.textContent = PL.shortDate(term37) + ' – ' + PL.shortDate(term42);
+      statTerm.textContent = PL.shortDate(C.localDate(ms.earlyTermStart)) + ' \u2013 ' +
+        PL.shortDate(C.localDate(ms.postTermStart));
     }
 
     populateSvg({ lmp: lmp, dueDate: dueDate, daysPreg: daysPreg, weeks: weeks, days: days, cycle: cycle });
@@ -397,20 +463,10 @@
     result.classList.remove('hidden');
     if (visual) visual.classList.remove('hidden');
     if (nextSteps) nextSteps.classList.remove('hidden');
-    if (affiliate) affiliate.classList.remove('hidden');
 
     trackDueDateResultShown();
 
-    /* Phase 2 (2026-07-09): remember the LMP on this device only, so
-       week-by-week pages can greet the reader with their current week.
-       Never transmitted; the week-page banner shows a visible "forget"
-       control that clears it. Fails silently in private mode. */
-    try {
-      var isoLmp = lmp.getFullYear() + '-' +
-        String(lmp.getMonth() + 1).padStart(2, '0') + '-' +
-        String(lmp.getDate()).padStart(2, '0');
-      window.localStorage.setItem('ddl_lmp', isoLmp);
-    } catch (e) {}
+    syncRemember();
 
     result.scrollIntoView({ behavior: 'smooth', block: 'start' });
 

@@ -66,8 +66,8 @@
     }
     var lmp = form.elements['lmp'].value;
     if (!lmp) return { err: 'Enter the first day of your last period.' };
-    var cycle = parseInt(form.elements['cycle'].value, 10);
-    if (!(cycle >= 21 && cycle <= 45)) return { err: 'Cycle length should be between 21 and 45 days.' };
+    var cycle = Number(form.elements['cycle'].value);
+    if (!(cycle % 1 === 0 && cycle >= 21 && cycle <= 45)) return { err: 'Cycle length should be a whole number between 21 and 45 days.' };
     var lmpDate = new Date(lmp + 'T00:00:00');
     // Ovulation ≈ cycle_length - 14 days after LMP start
     var conc = new Date(lmpDate.getTime() + (cycle - 14) * 86400000);

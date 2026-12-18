@@ -27,6 +27,17 @@ const ALLOWED_HOSTS = new Set([
 
 const CANONICAL_HOST = 'duedatelab.com';
 
+// Branch previews (added 2026-12). Cloudflare Pages serves a branch named
+// `foo` at `foo.duedatelab-v2.pages.dev`. Only the branch aliases listed
+// here are served on their own hostname, and every response from them
+// carries `X-Robots-Tag: noindex, nofollow` so a preview can never be
+// indexed. The bare project host and per-commit hash hosts still 301 to
+// production. Analytics never loads off the production host (app.js).
+const PREVIEW_HOSTS = new Set([
+  'overhaul.duedatelab-v2.pages.dev',
+  'overhaul-p0.duedatelab-v2.pages.dev',
+]);
+
 export const onRequest = async ({ request, next }) => {
   const url = new URL(request.url);
 
@@ -34,6 +45,14 @@ export const onRequest = async ({ request, next }) => {
   // before the Set lookup so a request like `Duedatelab.com` is treated
   // the same as `duedatelab.com`.
   const hostname = url.hostname.toLowerCase();
+
+  if (PREVIEW_HOSTS.has(hostname)) {
+    const res = await next();
+    const out = new Response(res.body, res);
+    out.headers.set('X-Robots-Tag', 'noindex, nofollow');
+    out.headers.set('X-DDL-Preview', '1');
+    return out;
+  }
 
   if (ALLOWED_HOSTS.has(hostname)) {
     // Retired Names clusters (production + pilot-staging): force a genuine
