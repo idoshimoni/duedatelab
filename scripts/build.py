@@ -73,7 +73,7 @@ def url_path(rel):
 
 HEAD_ASSETS = ('<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
                '\n<link rel="stylesheet" href="/assets/styles.css?v=38">'
-               '\n<link rel="stylesheet" href="/assets/ddl.css?v=2">')
+               '\n<link rel="stylesheet" href="/assets/ddl.css?v=4">')
 
 
 def apply_chrome(rel, html):

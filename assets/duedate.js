@@ -97,43 +97,38 @@
   function drawWeek() {
     var c = ctx(), todayWeek = c.hasWeek ? c.st.weeks : null;
     var browsing = todayWeek === null || sel !== todayWeek;
-    var along = $('dd-along'), tri = $('dd-tri'), view = $('dd-view'), fine = $('dd-fruit-fine');
+    var along = $('dd-along'), tri = $('dd-tri'), fine = $('dd-fruit-fine');
 
-    // Headline age: always the real (or example) age, never the browsed week.
+    // Line above the dial: always the real (or example) age, never the browsed week.
+    var who = personal ? 'Today' : 'Example';
     if (!c.st.started) {
-      along.textContent = 'Not started yet';
-      tri.textContent = 'This timeline starts on ' + longDate(c.ms.origin) + '.';
+      along.textContent = 'This timeline starts on ' + longDate(c.ms.origin);
     } else if (c.st.days >= 294) {
-      along.textContent = 'Past 42 weeks';
-      tri.textContent = 'This due date was ' + (c.st.days - 280) + ' days ago.';
+      along.textContent = 'Past 42 weeks · This due date was ' + (c.st.days - 280) + ' days ago';
     } else {
-      along.textContent = ageText(c.st);
       var term = { 'early-term': ', early term', 'full-term': ', full term', 'late-term': ', late term' }[c.st.term] || '';
-      tri.textContent = TRI[c.st.trimester] + term + (c.st.pastDue ? ' · Past estimated due date' :
-        (c.hasWeek && !browsing ? ' · About the size of ' + NOTES[todayWeek] : ''));
+      along.textContent = who + ' · ' + ageText(c.st) + ' · ' + TRI[c.st.trimester] + term + (c.st.pastDue ? ' · Past estimated due date' : '');
     }
 
-    // Viewing line and marker for a browsed week.
-    if (browsing) {
-      var txt = 'Viewing week ' + sel + ' · About the size of ' + NOTES[sel];
-      if (personal) {
-        var a = C.addDays(c.ms.origin, sel * 7), b = C.addDays(c.ms.origin, sel * 7 + 6);
-        txt += ' · ' + range(a, b);
-      }
-      view.textContent = txt; view.hidden = false;
-      if (sel <= 40) {
-        var xy = pos(sel / 40, 174);
-        viewMark.setAttribute('transform', 'translate(' + xy[0].toFixed(2) + ' ' + xy[1].toFixed(2) + ') rotate(45)');
-        viewMark.removeAttribute('hidden');
-      } else { viewMark.setAttribute('hidden', ''); }
-    } else { view.hidden = true; viewMark.setAttribute('hidden', ''); }
+    // The gap of the dial and the line under it describe the fruit shown.
+    $('dd-gap').textContent = (browsing ? 'Viewing week ' : 'Week ') + sel;
+    var under = 'About the size of ' + NOTES[sel];
+    if (browsing && personal) under = range(C.addDays(c.ms.origin, sel * 7), C.addDays(c.ms.origin, sel * 7 + 6)) + ' · ' + under;
+    tri.textContent = under;
+    if (browsing && sel <= 40) {
+      var near = c.inScale && Math.abs(sel / 40 - c.p) < 0.035;
+      var xy = pos(sel / 40, near ? 198 : 174);
+      viewMark.setAttribute('transform', 'translate(' + xy[0].toFixed(2) + ' ' + xy[1].toFixed(2) + ') rotate(45)');
+      viewMark.removeAttribute('hidden');
+    } else { viewMark.setAttribute('hidden', ''); }
 
     setFruit(sel);
     fine.hidden = false;
 
-    var reset = $('dd-reset');
-    reset.hidden = !browsing || todayWeek === null;
-    reset.textContent = personal ? 'Back to today' : 'Reset example';
+    [$('dd-reset'), $('dd-reset2')].forEach(function (r) {
+      r.hidden = !browsing || todayWeek === null;
+      r.textContent = personal ? 'Back to today' : 'Reset example';
+    });
     $('dd-prev').disabled = $('dd-prev2').disabled = sel <= MINW;
     $('dd-next').disabled = $('dd-next2').disabled = sel >= MAXW;
     select.value = String(sel);
@@ -146,8 +141,7 @@
       btn.setAttribute('aria-pressed', w === sel ? 'true' : 'false');
       var isToday = w === todayWeek;
       li.classList.toggle('is-today', isToday);
-      flag.textContent = w === sel && isToday ? (personal ? 'Viewing · Today' : 'Viewing · Example')
-        : w === sel ? 'Viewing' : isToday ? (personal ? 'Today' : 'Example') : '';
+      flag.textContent = isToday ? (personal ? 'Today' : 'Example') : w === sel ? 'Viewing' : '';
     });
     var cap = $('dd-cap'), href = guideHref(sel);
     cap.textContent = 'Week ' + sel + ': about the size of ' + NOTES[sel] + '. ';
@@ -168,11 +162,13 @@
   tiles.forEach(function (li) {
     li.firstChild.addEventListener('click', function () { setWeek(+li.getAttribute('data-week'), true); });
   });
-  $('dd-reset').addEventListener('click', function () {
+  function resetWeek(focusEl) {
     var c = ctx(); setWeek(c.hasWeek ? c.st.weeks : 11, false);
     status.textContent = personal ? 'Back to today.' : 'Example restored.';
-    $('dd-next').focus();
-  });
+    focusEl.focus();
+  }
+  $('dd-reset').addEventListener('click', function () { resetWeek($('dd-next')); });
+  $('dd-reset2').addEventListener('click', function () { resetWeek(select); });
   $('dd-explore-nav').hidden = false;
   var rz = 0;
   window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(drawWeek, 120); });
@@ -182,10 +178,13 @@
     var c = ctx();
     panel.setAttribute('data-state', personal ? 'result' : 'example');
     $('dd-tag').hidden = !!personal;
-    $('dd-kicker').textContent = personal ? 'Your estimated due date' : 'Estimated due date';
+    $('dd-kicker-t').textContent = personal ? 'Your estimated due date' : 'Estimated due date';
+    /* The heading's accessible name must never outlive the result it described. */
+    if (personal) $('dd-kicker').removeAttribute('aria-label'); else $('dd-kicker').setAttribute('aria-label', 'Example estimated due date');
     $('dd-day').textContent = DAYS[parts(c.edd).getDay()];
     $('dd-big').textContent = longDate(c.edd);
-    $('dd-sub').textContent = personal ? personal.basis : 'This is a sample. Enter your own date to see your calendar.';
+    $('dd-sub').hidden = !!personal;
+    $('dd-basis').textContent = personal ? personal.basis : '';
     $('dd-edit').hidden = !personal;
     (animate ? animateTo : drawProgress)(c.p, c.inScale);
     sel = c.hasWeek ? c.st.weeks : (personal ? Math.max(MINW, Math.min(MAXW, c.st.started ? c.st.weeks : MINW)) : 11);

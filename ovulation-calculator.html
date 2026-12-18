@@ -37,29 +37,27 @@
 <meta name="description" content="Find your ovulation day and 6-day fertile window from your last period and cycle length. Evidence-based, private, no account needed."/>
 <link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/styles.css?v=38">
-<link rel="stylesheet" href="/assets/ddl.css?v=2">
+<link rel="stylesheet" href="/assets/ddl.css?v=4">
 </head>
 <body data-calculator="ovulation" data-build-version="step3.1-2026-04-26-round4" class="dl">
 <!-- ddl:header --><a class="dl-skip" href="#main">Skip to content</a><header class="dl-header"><div class="dl-wrap dl-header-in"><a class="dl-logo" href="/" aria-label="DueDateLab home"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle class="dl-logo-dot" cx="50" cy="14" r="7"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg><span>DueDate<em>Lab</em></span></a><nav class="dl-nav" aria-label="Main"><details class="dl-menu"><summary>Calculators</summary><ul class="dl-menu-list"><li><a href="/">Due Date Calculator<small>From last period, conception or a known date</small></a></li><li><a href="/pregnancy/weeks-to-months/">Weeks to Months<small>How many months is each pregnancy week</small></a></li><li><a href="/conception-calculator">Conception Calculator<small>Estimate when conception happened</small></a></li><li><a href="/ovulation-calculator" aria-current="page">Ovulation Calculator<small>Estimated fertile window</small></a></li><li><a href="/period-calculator">Period Calculator<small>Next period and cycle calendar</small></a></li><li><a href="/baby-percentile">Baby Percentile<small>WHO growth standards</small></a></li><li><a href="/sleep-needs-by-age">Sleep Needs by Age<small>Recommended sleep, 0 to 18 years</small></a></li><li><a href="/chinese-gender-chart">Chinese Gender Chart<small>For fun, not evidence-based</small></a></li></ul></details><a href="/pregnancy/week-by-week/">Week by week</a><a href="/articles/">Articles</a><a href="/about">About</a></nav><details class="dl-burger"><summary aria-label="Menu"><span class="dl-burger-ico"></span></summary><ul class="dl-burger-list"><li class="dl-burger-h">Calculators</li><li><a href="/">Due Date Calculator</a></li><li><a href="/pregnancy/weeks-to-months/">Weeks to Months</a></li><li><a href="/conception-calculator">Conception Calculator</a></li><li><a href="/ovulation-calculator" aria-current="page">Ovulation Calculator</a></li><li><a href="/period-calculator">Period Calculator</a></li><li><a href="/baby-percentile">Baby Percentile</a></li><li><a href="/sleep-needs-by-age">Sleep Needs by Age</a></li><li><a href="/chinese-gender-chart">Chinese Gender Chart</a></li><li class="dl-burger-h">More</li><li><a href="/pregnancy/week-by-week/">Week by week</a></li><li><a href="/articles/">Articles</a></li><li><a href="/about">About</a></li></ul></details></div></header><!-- /ddl:header -->
 
-<main id="main" class="pl-page">
-  <div class="pl-card">
-    <div class="pl-card-hero" aria-hidden="true"><img src="/assets/hero-garland.webp" alt="" width="1200" height="369" loading="lazy"></div>
-    <h1 class="pl-h1">Ovulation Calculator</h1>
-    <p class="pl-byline">Created by <a href="/about#noa-lind" data-cta-source="byline">Noa Lind, creator of DueDateLab</a> &middot; Last updated <time datetime="2026-07-04">July 4, 2026</time></p>
-    <p class="pl-sub">Enter the first day of your last period and your usual cycle length. We'll show your predicted ovulation day, your 6-day fertile window, and peak fertility.</p>
+<main id="main" class="pl-page dl-v3">
+<section class="dl-stage dl-calcstage"><div class="dl-wrap dl-calc">
+<div class="dl-card">
+    <h1 class="pl-h1 dl-h1">Ovulation Calculator</h1>
+    <p class="pl-sub dl-lede">Enter the first day of your last period and your usual cycle length. We'll show your predicted ovulation day, your 6-day fertile window, and peak fertility.</p>
     <form id="ov-form" method="dialog" novalidate>
-      <div class="pl-field"><label>First day of last period</label><input class="pl-input" type="date" name="lmp" required></div>
-      <div class="pl-field"><label>Cycle length (days)</label><input class="pl-input" type="number" name="cycle" value="28" min="21" max="35" step="1" inputmode="numeric" required></div>
+      <div class="pl-field"><label for="f-lmp">First day of last period</label><input id="f-lmp" class="pl-input" type="date" name="lmp" required></div>
+      <div class="pl-field"><label for="f-cycle">Cycle length (days)</label><input id="f-cycle" class="pl-input" type="number" name="cycle" value="28" min="21" max="35" step="1" inputmode="numeric" required></div>
 
       <div id="ov-err" class="pl-err-msg"></div>
       <button type="submit" class="pl-cta">Find my fertile window</button>
     </form>
-  </div>
-
-  <div class="pl-answer" role="note" aria-label="Quick answer">
-    <strong>Short answer:</strong> Ovulation happens about 14 days before your next period, so a 28-day cycle ovulates around day 14. Your fertile window is the six days ending on ovulation day, and the two days before ovulation carry the highest conception probability. See the <a href="/methodology/ovulation-calculator">methodology</a> for formulas and sources.
-  </div>
+</div>
+<aside class="dl-calc-side" aria-label="Short answer"><p class="dl-tag">Short answer</p><p class="dl-calc-answer">Ovulation happens about 14 days before your next period, so a 28-day cycle ovulates around day 14. Your fertile window is the six days ending on ovulation day, and the two days before ovulation carry the highest conception probability. See the <a href="/methodology/ovulation-calculator">methodology</a> for formulas and sources.</p></aside>
+</div></section>
+<div class="dl-body">
 
   <section class="pl-result hidden" id="ov-result" data-share-label="My estimated fertile window" aria-labelledby="ov-result-h">
     <p class="pl-result-eyebrow">
@@ -231,6 +229,8 @@
       <a class="pl-related-card" href="/period-calculator"><div class="pl-related-title">Period Calculator</div><p class="pl-related-desc">Predict your next period from LMP and cycle length.</p></a>
     </div>
   </section>
+<p class="pl-byline">Created by <a href="/about#noa-lind" data-cta-source="byline">Noa Lind, creator of DueDateLab</a> &middot; Last updated <time datetime="2026-07-04">July 4, 2026</time></p>
+</div>
 </main>
 
 <!-- ddl:footer --><footer class="dl-footer"><div class="dl-wrap dl-footer-in"><div><a class="dl-logo" href="/" aria-label="DueDateLab home"><svg width="30" height="30" viewBox="0 0 64 64" aria-hidden="true" focusable="false"><path d="M8 46 Q 22 46, 28 32 T 50 14" stroke="currentColor" stroke-width="5" stroke-linecap="round" fill="none"/><circle class="dl-logo-dot" cx="50" cy="14" r="7"/><circle cx="8" cy="46" r="3.5" fill="currentColor"/></svg><span>DueDate<em>Lab</em></span></a><p>A private pregnancy calendar and calculators. No account, and your dates are calculated on your device.</p><p>Made by one independent creator, not a clinician. <a href="/about">About DueDateLab</a>.</p></div><div><h2>Calculators</h2><ul><li><a href="/">Due Date Calculator</a></li><li><a href="/pregnancy/weeks-to-months/">Weeks to Months</a></li><li><a href="/conception-calculator">Conception Calculator</a></li><li><a href="/ovulation-calculator">Ovulation Calculator</a></li><li><a href="/period-calculator">Period Calculator</a></li><li><a href="/calculators/">All calculators</a></li></ul></div><div><h2>Pregnancy</h2><ul><li><a href="/pregnancy/week-by-week/">Week by week</a></li><li><a href="/articles/">Articles</a></li><li><a href="/methodology/">How the calculators work</a></li><li><a href="/pregnancy/is-this-normal/">Where to get medical advice</a></li></ul></div><div><h2>DueDateLab</h2><ul><li><a href="/about">About</a></li><li><a href="/editorial-policy">Editorial policy</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li><li><a href="/disclaimer">Disclaimer</a></li><li><a href="/contact">Contact</a></li></ul></div></div><div class="dl-wrap dl-footer-base">&copy; 2026 DueDateLab. Information for planning, not medical advice. For anything about your health, contact your midwife, doctor or <a href="/pregnancy/is-this-normal/">local services</a>.</div><div class="pl-cookie" data-cookie role="region" aria-label="Cookie consent"><div class="pl-cookie-text">We use analytics cookies to measure traffic, only if you accept. Your calculator dates are never collected. See our <a href="/privacy">Privacy Policy</a>.</div><button class="pl-cookie-btn" data-cookie-dismiss type="button">Decline</button><button class="pl-cookie-btn accept" data-cookie-dismiss type="button">Accept</button></div></footer><!-- /ddl:footer -->
