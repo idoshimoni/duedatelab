@@ -54,6 +54,8 @@ SECTIONS = {
         "nav_id": "nav-pregnancy",
         "hub": "/pregnancy/",
         "tools": [
+            ("/pregnancy/week-by-week/",   "Week by Week"),
+            ("/pregnancy/weeks-to-months/", "Weeks to Months Calculator"),
             ("/chinese-gender-chart", "Chinese Gender Chart", "Entertainment"),
         ],
         "guides": [
@@ -62,6 +64,7 @@ SECTIONS = {
         ],
         "reference": [
             ("/articles/chinese-gender-chart-accuracy", "Chinese Gender Chart Accuracy"),
+            ("/pregnancy/is-this-normal/", "Where to Get Medical Advice"),
         ],
     },
     "baby-child": {
@@ -97,7 +100,6 @@ ABOUT_SECTION = {
         ("/privacy",               "Privacy"),
         ("/terms",                 "Terms"),
         ("/disclaimer",            "Disclaimer"),
-        ("/affiliate-disclosure",  "Affiliate Disclosure"),
         ("/contact",               "Contact"),
     ],
 }
@@ -121,10 +123,12 @@ FOOTER_CALCULATORS = [
 ]
 
 FOOTER_PREGNANCY = [
+    ("/pregnancy/week-by-week/",                 "Pregnancy Week by Week"),
     ("/pregnancy/weeks-to-months/",              "Weeks to Months Calculator"),
     ("/articles/first-trimester-week-by-week",   "First Trimester Week by Week"),
     ("/articles/due-date-vs-conception-date",    "Due Date vs Conception Date"),
     ("/articles/chinese-gender-chart-accuracy",  "Chinese Gender Chart Accuracy"),
+    ("/pregnancy/is-this-normal/",               "Where to Get Medical Advice"),
 ]
 
 FOOTER_BABY_CHILD = [
@@ -147,7 +151,6 @@ FOOTER_COMPANY = [
     ("/privacy",               "Privacy"),
     ("/terms",                 "Terms"),
     ("/disclaimer",            "Disclaimer"),
-    ("/affiliate-disclosure",  "Affiliate Disclosure"),
     ("/contact",               "Contact"),
 ]
 
@@ -554,8 +557,6 @@ def canonical_block(current_url):
         f'{_brand_logo("pl-footer-logo")}'
         '<p>Free, private, evidence-based pregnancy and parenting calculators.</p>'
         '<p class="legal">© 2026 DueDateLab. Not medical advice.</p>'
-        '<p class="legal pl-footer-affiliate">As an Amazon Associate, '
-        'DueDateLab earns from qualifying purchases.</p>'
         '</div>'
         + _footer_col("Calculators", FOOTER_CALCULATORS, current_url, "calculators",
                       cta=("/calculators/", "All Calculators"))
@@ -570,7 +571,7 @@ def canonical_block(current_url):
         + '<span>Made with care.</span>'
         + '</div>'
         + '<div class="pl-cookie" data-cookie role="region" aria-label="Cookie consent">'
-        + '<div class="pl-cookie-text">We use cookies to measure traffic and may use cookies to serve ads if advertising is enabled. See our '
+        + '<div class="pl-cookie-text">We use analytics cookies to measure traffic, only if you accept. Your calculator dates are never collected. See our '
         + '<a href="/privacy" style="color:#EC0D5C">Privacy Policy</a>.</div>'
         + '<button class="pl-cookie-btn" data-cookie-dismiss type="button">Decline</button>'
         + '<button class="pl-cookie-btn accept" data-cookie-dismiss type="button">Accept</button>'

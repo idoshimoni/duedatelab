@@ -1,8 +1,8 @@
 /* Week-by-week page interactivity (Phase 2, 2026-07-09).
    Three features, all device-local, nothing leaves the browser:
-   1. "Your week" banner — if the Due Date Calculator saved an LMP on
-      this device, greet the reader with their current week and a jump
-      link. Includes a visible "forget" control that clears the data.
+   1. "Your week" banner, only when the reader opted in to saving
+      their dates in the Due Date Calculator. Includes a visible
+      "Forget" control that clears the record.
    2. Midwife-questions checklist — tick state persists per week in
       localStorage.
    3. Week navigator — highlights the current page's week (set
@@ -24,34 +24,48 @@
   var m = window.location.pathname.match(/\/(\d+)-weeks-pregnant/);
   var pageWeek = m ? parseInt(m[1], 10) : null;
 
-  /* 1. Your-week banner */
+  /* 1. Your-week banner. Shown only if the reader chose "Remember my
+     dates on this device" in the Due Date Calculator. The saved record
+     holds an estimated due date and the day it was saved, expires after
+     300 days, and never leaves this browser. The key written before
+     December 2026 without asking is deleted here. */
+  store('ddl_lmp', null);
+  var ANCHOR_KEY = 'ddl_anchor_v1';
   var banner = document.getElementById('wk-mine');
-  var lmpIso = store('ddl_lmp');
-  if (banner && lmpIso) {
-    var lmp = new Date(lmpIso + 'T00:00:00');
-    if (!isNaN(lmp)) {
-      var today = new Date(); today.setHours(0, 0, 0, 0);
-      var days = Math.round((today - lmp) / 86400000);
-      var wk = Math.floor(days / 7);
-      if (days >= 0 && days <= 294) {
-        var html = '';
-        if (pageWeek !== null && wk === pageWeek) {
-          html = '<strong>This is your week.</strong> You are around ' + wk + ' weeks today.';
-        } else if (wk >= 4 && wk <= 17) {
-          html = 'You are around <strong>week ' + wk + '</strong> today — <a href="/pregnancy/week-by-week/' + wk + '-weeks-pregnant/">see your week →</a>';
-        } else if (wk >= 1 && wk <= 42) {
-          html = 'You are around <strong>week ' + wk + '</strong> today — <a href="/pregnancy/weeks-to-months/' + wk + '/">what that means in months →</a>';
-        }
-        if (html) {
-          banner.innerHTML = html +
-            ' <span class="pl-mine-meta">From your calculator entry, saved only on this device · <button type="button" id="wk-forget">forget</button></span>';
-          banner.classList.remove('hidden');
-          var forget = document.getElementById('wk-forget');
-          if (forget) forget.addEventListener('click', function () {
-            store('ddl_lmp', null);
-            banner.classList.add('hidden');
-          });
-        }
+  var anchor = null;
+  try { anchor = JSON.parse(store(ANCHOR_KEY) || 'null'); } catch (e) { anchor = null; }
+  function dayNum(iso) {
+    if (typeof iso !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(iso)) return NaN;
+    return Math.round(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)) / 86400000);
+  }
+  var now = new Date();
+  var todayNum = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
+  if (anchor && (anchor.v !== 1 || isNaN(dayNum(anchor.edd)) || isNaN(dayNum(anchor.savedAt)) ||
+      todayNum - dayNum(anchor.savedAt) > 300)) {
+    store(ANCHOR_KEY, null);
+    anchor = null;
+  }
+  if (banner && anchor) {
+    var days = todayNum - (dayNum(anchor.edd) - 280);
+    var wk = Math.floor(days / 7);
+    if (days >= 0 && days <= 294) {
+      var html = '';
+      if (pageWeek !== null && wk === pageWeek) {
+        html = '<strong>This is your week.</strong> You are around ' + wk + ' weeks today.';
+      } else if (wk >= 4 && wk <= 17) {
+        html = 'You are around <strong>week ' + wk + '</strong> today. <a href="/pregnancy/week-by-week/' + wk + '-weeks-pregnant/">See your week</a>';
+      } else if (wk >= 1 && wk <= 42) {
+        html = 'You are around <strong>week ' + wk + '</strong> today. <a href="/pregnancy/weeks-to-months/">What that means in months</a>';
+      }
+      if (html) {
+        banner.innerHTML = html +
+          ' <span class="pl-mine-meta">From the dates you chose to save on this device · <button type="button" id="wk-forget">Forget</button></span>';
+        banner.classList.remove('hidden');
+        var forget = document.getElementById('wk-forget');
+        if (forget) forget.addEventListener('click', function () {
+          store(ANCHOR_KEY, null);
+          banner.classList.add('hidden');
+        });
       }
     }
   }
