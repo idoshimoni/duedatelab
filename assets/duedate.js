@@ -116,7 +116,7 @@
     }
 
     if (weeknoteEl && weeknoteP) {
-      var note = inRange ? WEEK_NOTES[Math.min(41, weeks)] : null;
+      var note = (inRange && weeks >= 4 && weeks <= 41) ? WEEK_NOTES[weeks] : null;
       if (note && weeks >= 4) {
         weeknoteP.textContent = 'Around week ' + weeks + ', your baby is about the size of ' +
           note[0] + '. ' + note[1];
@@ -235,7 +235,7 @@
       }
     }
 
-    /* Q2 (2026-07-04, Ido screenshot report): when the Today stem lands
+    /* Q2 (2026-07-04, owner screenshot report): when the Today stem lands
        near a trimester label center, the stem strikes through the label
        text (e.g. 20w0d vs "Trimester 2" at x=368). Nudge that
        trimester's title + weeks text away from the stem; reset all
@@ -258,8 +258,8 @@
     var srDesc = document.querySelector('#dd-tl-desc');
     if (srDesc) {
       srDesc.textContent =
-        'Horizontal timeline. From left to right: LMP marker (' + PL.formatDate(lmp) + '), ' +
-        'estimated fertile window in weeks 2 to 3, trimester 1 (weeks 1-13), ' +
+        'Horizontal timeline. From left to right: dating start, the due date minus 280 days (' + PL.formatDate(lmp) + '), ' +
+        'estimated fertile window in weeks 2 to 3, trimester 1 (weeks 0-13), ' +
         'trimester 2 (weeks 14-27), trimester 3 (weeks 28-40), and estimated due date (' +
         PL.formatDate(dueDate) + ')' +
         (daysPreg >= 0 && daysPreg <= 280 ? '. Today marker positioned at ' + weeks + ' weeks ' + days + ' days.' : '.');
@@ -270,8 +270,10 @@
     var lmp = data.lmp, dueDate = data.dueDate, cycle = data.cycle;
     var tbody = document.querySelector('#dd-fallback-table tbody');
     if (!tbody) return;
-    var conceptionStart = PL.addDays(lmp, 14 + (cycle - 28) - 3);
-    var conceptionEnd   = PL.addDays(lmp, 14 + (cycle - 28) + 3);
+    /* Derived once from the estimated conception date (due date minus
+       266 days), so all three input methods give the same window. */
+    var conceptionStart = PL.addDays(data.conception, -3);
+    var conceptionEnd   = PL.addDays(data.conception, 3);
     var t1End   = PL.addDays(lmp, 14 * 7 - 1);
     var t2Start = PL.addDays(lmp, 14 * 7);
     var t2End   = PL.addDays(lmp, 28 * 7 - 1);
@@ -284,7 +286,7 @@
       '<tr><td>Trimester 3</td><td>28–40</td><td>' + PL.shortDate(t3Start) + ' – ' + PL.shortDate(dueDate) + '</td></tr>' +
       '<tr><td>Estimated due date</td><td>40</td><td>' + PL.shortDate(dueDate) + '</td></tr>';
     var caption = document.getElementById('dd-fallback-caption');
-    if (caption) caption.textContent = 'Estimated pregnancy timeline (40 weeks from LMP, ' + PL.shortDate(lmp) + ', ' + cycle + '-day cycle)';
+    if (caption) caption.textContent = 'Estimated pregnancy timeline (40 weeks from the dating start, ' + PL.shortDate(lmp) + ')';
   }
 
   /* Optional, opt-in saving (2026-12). Nothing is stored unless the
@@ -305,7 +307,7 @@
     try {
       var a = JSON.parse(lsGet(ANCHOR_KEY) || 'null');
       if (!a || a.v !== 1 || !window.DDLCore.isIso(a.edd) || !window.DDLCore.isIso(a.savedAt)) return null;
-      if (window.DDLCore.diffDays(window.DDLCore.todayIso(), a.savedAt) > 300) { lsDel(ANCHOR_KEY); return null; }
+      if (window.DDLCore.diffDays(window.DDLCore.todayIso(), a.savedAt) >= 300) { lsDel(ANCHOR_KEY); return null; }
       return a;
     } catch (e) { return null; }
   }
@@ -313,7 +315,11 @@
     if (!rememberBox) return;
     if (rememberBox.checked && lastEddIso) {
       var ok = lsSet(ANCHOR_KEY, JSON.stringify({ v: 1, edd: lastEddIso, savedAt: window.DDLCore.todayIso() }));
-      if (!ok) rememberBox.checked = false;
+      if (!ok) {
+        rememberBox.checked = false;
+        var note = document.querySelector('.pl-remember-note');
+        if (note) note.textContent = 'This browser is blocking storage, so your dates cannot be saved here. The calculator still works; nothing was stored.';
+      }
     } else if (!rememberBox.checked) {
       lsDel(ANCHOR_KEY);
     }
@@ -420,7 +426,7 @@
 
     if (statTerm) {
       statTerm.textContent = PL.shortDate(C.localDate(ms.earlyTermStart)) + ' \u2013 ' +
-        PL.shortDate(C.localDate(C.addDays(ms.postTermStart, -1)));
+        PL.shortDate(C.localDate(ms.postTermStart));
     }
 
     populateSvg({ lmp: lmp, dueDate: dueDate, daysPreg: daysPreg, weeks: weeks, days: days, cycle: cycle });

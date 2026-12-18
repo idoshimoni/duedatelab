@@ -30,7 +30,13 @@
   });
 
   // ── Consent helpers ──────────────────────────────────────
-  function readConsent() { return localStorage.getItem(CONSENT_KEY); }
+  /* Storage can be blocked (private mode, strict settings). Every access
+     is guarded: when storage is unavailable consent is treated as not
+     given, nothing is saved, and the rest of the page keeps working. */
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); return true; } catch (e) { return false; } }
+  function lsDel(k) { try { window.localStorage.removeItem(k); } catch (e) {} }
+  function readConsent() { return lsGet(CONSENT_KEY); }
 
   function applyGranted() {
     gtag('consent', 'update', {
@@ -52,19 +58,19 @@
   }
 
   function grantConsent() {
-    localStorage.setItem(CONSENT_KEY, 'granted');
-    try { localStorage.removeItem(LEGACY_KEY); } catch (e) {}
+    lsSet(CONSENT_KEY, 'granted');
+    lsDel(LEGACY_KEY);
     applyGranted();
   }
 
   function denyConsent() {
-    localStorage.setItem(CONSENT_KEY, 'denied');
-    try { localStorage.removeItem(LEGACY_KEY); } catch (e) {}
+    lsSet(CONSENT_KEY, 'denied');
+    lsDel(LEGACY_KEY);
     applyDenied();
   }
 
   // Migrate legacy "pl-cookie = accepted" users once.
-  if (!readConsent() && localStorage.getItem(LEGACY_KEY) === 'accepted') {
+  if (!readConsent() && lsGet(LEGACY_KEY) === 'accepted') {
     grantConsent();
   }
 
@@ -303,7 +309,7 @@
   // Optional: future "Manage consent" link can call this to reopen the banner.
   window.PL = window.PL || {};
   window.PL.resetConsent = function () {
-    localStorage.removeItem(CONSENT_KEY);
+    lsDel(CONSENT_KEY);
     var banner = document.querySelector('[data-cookie]');
     if (banner) banner.classList.remove('hidden');
   };

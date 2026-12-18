@@ -4,7 +4,7 @@
       their dates in the Due Date Calculator. Includes a visible
       "Forget" control that clears the record.
    2. Midwife-questions checklist — tick state persists per week in
-      localStorage.
+      this browser's local storage (disclosed on the privacy page).
    3. Week navigator — highlights the current page's week (set
       server-side via aria-current; JS only scrolls it into view).
    All storage access is wrapped in try/catch: private-mode failures
@@ -41,7 +41,7 @@
   var now = new Date();
   var todayNum = Math.round(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()) / 86400000);
   if (anchor && (anchor.v !== 1 || isNaN(dayNum(anchor.edd)) || isNaN(dayNum(anchor.savedAt)) ||
-      todayNum - dayNum(anchor.savedAt) > 300)) {
+      todayNum - dayNum(anchor.savedAt) >= 300)) {
     store(ANCHOR_KEY, null);
     anchor = null;
   }

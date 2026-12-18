@@ -198,9 +198,11 @@
       errMsg.textContent = 'Pick the first day of your last period.';
       return;
     }
-    var cycle = parseInt(form.elements['cycle'].value, 10);
-    if (!(cycle >= 21 && cycle <= 35)) {
-      errMsg.textContent = 'Cycle length must be between 21 and 35 days.';
+    /* Narrower than the 21-45 range used for dating: a fixed 14-day
+       luteal estimate is only reasonable for regular cycles (ACOG 21-35). */
+    var cycle = Number(form.elements['cycle'].value);
+    if (!(cycle % 1 === 0 && cycle >= 21 && cycle <= 35)) {
+      errMsg.textContent = 'Cycle length should be a whole number between 21 and 35 days. Ovulation is hard to estimate from dates alone outside that range.';
       return;
     }
     var lmp = new Date(lmpVal + 'T00:00:00');

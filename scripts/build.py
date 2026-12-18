@@ -152,6 +152,24 @@ def main():
             problems.append("sitemap.xml is stale (run build.py)")
         else:
             open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8").write(sm)
+    # Inventory guard: the set of sitemap URLs may only change deliberately.
+    inv_path = os.path.join(ROOT, "scripts", "sitemap-inventory.txt")
+    inv_now = "\n".join(sorted(r[0] for r in rows)) + "\n"
+    inv_old = open(inv_path, encoding="utf-8").read() if os.path.exists(inv_path) else None
+    if inv_old != inv_now:
+        if "--accept-inventory" in sys.argv:
+            open(inv_path, "w", encoding="utf-8").write(inv_now)
+        else:
+            old = set((inv_old or "").split()); new = set(inv_now.split())
+            problems.append("sitemap inventory changed: +%s -%s (re-run with --accept-inventory if intended)" % (sorted(new - old)[:5], sorted(old - new)[:5]))
+    # Every page must carry a canonical, and every local script must exist.
+    for rel in pages():
+        html = read(rel)
+        if rel != "404.html" and not canonical_of(html):
+            problems.append("no canonical in %s" % rel)
+        for src in re.findall(r'<script[^>]*\ssrc="(/[^"?]+)', html):
+            if not os.path.exists(os.path.join(ROOT, src.lstrip("/"))):
+                problems.append("missing script %s in %s" % (src, rel))
     today = datetime.date.today().isoformat()
     for loc, lm in rows:
         if lm and lm > today:
