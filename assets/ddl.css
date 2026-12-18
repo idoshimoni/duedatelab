@@ -747,3 +747,19 @@ body.dl .pl-page.dl-v3, body.dl[data-calculator] .pl-page.dl-v3, body.dl .pl-pag
 }
 @media screen and (max-width: 699px) { #cal-table { min-width: 0 !important; } }
 body.dl .pl-page:not(.dl-v3):not(.pl-hub) { max-width: none; }
+
+/* In-guide date tools */
+.dl-gtool { background: var(--apricot); border-radius: 18px; padding: 24px; margin: 24px 0; color: var(--forest); }
+.dl .dl-gtool h3 { margin: 0 0 14px; font-size: 20px; line-height: 26px; }
+.dl-gtool .dl-field { margin: 0 0 12px; }
+.dl .dl-gtool .dl-btn { margin: 4px 0 0; width: auto; }
+.dl-gtool-out { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--forest); }
+.dl-gtool-out p { margin: 0 0 4px; font-size: 16px; line-height: 24px; }
+.dl-gtool-out .dl-gtool-big { font-family: var(--dl-display); font-weight: 600; font-size: 30px; line-height: 35px; letter-spacing: -0.02em; }
+.dl-gtool-note { margin: 12px 0 0; font-size: 14px; line-height: 21px; }
+#gt-plan-table { width: 100%; } #gt-plan-table td:nth-child(3), #gt-plan-table td:nth-child(4) { min-width: 120px; height: 56px; }
+#gt-plan-table caption { text-align: left; font-size: 14px; color: var(--slate); padding-bottom: 8px; }
+@media (max-width: 479px) { .dl-gtool { padding: 16px; } .dl-gtool .dl-row-2 { grid-template-columns: 1fr !important; } }
+@media print { .print-plan body > *:not(main), .print-plan .dl-stage, .print-plan .dl-toc, .print-plan .pl-legal > *:not(#gt-plan-print-area) { display: none !important; } .print-plan #gt-plan-table td { border: 0.5pt solid #666; height: 60pt; } }
+.dl .pl-legal .dl-gtool-out p.dl-gtool-big { font-size: 30px; line-height: 35px; }
+.dl .pl-legal .dl-gtool-out p, .dl .pl-legal .dl-gtool-note { font-size: 16px; line-height: 24px; }
