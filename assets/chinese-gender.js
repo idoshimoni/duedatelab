@@ -78,7 +78,7 @@
     e.preventDefault();
     errMsg.textContent = '';
     var bday = form.elements['birth'].value;
-    if (!bday) { errMsg.textContent = 'Enter the mother’s date of birth.'; return; }
+    if (!bday) { errMsg.setAttribute('data-field', 'birth'); errMsg.textContent = 'Enter the mother’s date of birth.'; return; }
     var cRes = getConceptionDate();
     if (cRes.err) { errMsg.textContent = cRes.err; return; }
     var birth = new Date(bday + 'T00:00:00');
@@ -87,7 +87,7 @@
     var age = lunarAgeAt(birth, conc);
     var month = lunarMonthApprox(conc);
     if (age < 18 || age > 45) {
-      errMsg.textContent = 'This chart only covers mothers aged 18–45 at conception. Your estimated age here is ' + age + '.'; return;
+      errMsg.setAttribute('data-field', 'birth'); errMsg.textContent = 'This chart only covers mothers aged 18–45 at conception. Your estimated age here is ' + age + '.'; return;
     }
     var prediction = CHART[age].charAt(month - 1);
     var isBoy = prediction === 'B';

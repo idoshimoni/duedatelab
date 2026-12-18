@@ -702,7 +702,6 @@ body.dl .pl-page.dl-v3, body.dl[data-calculator] .pl-page.dl-v3, body.dl .pl-pag
   #cal-table th, #cal-table td { padding: 3pt 6pt; border-bottom: 0.5pt solid #999; background: none !important; }
   .pl-table-scroll { overflow: visible; }
 }
-}
 
 /* Reading grid with contents */
 .dl-readgrid { display: grid; grid-template-columns: 216px minmax(0, 680px); gap: 48px; justify-content: center; width: min(944px, 100% - 2 * var(--dl-gut)); margin: 0 auto; }
@@ -747,3 +746,4 @@ body.dl .pl-page.dl-v3, body.dl[data-calculator] .pl-page.dl-v3, body.dl .pl-pag
   .dl-body-wide .pl-table-scroll { overflow: visible; }
 }
 @media screen and (max-width: 699px) { #cal-table { min-width: 0 !important; } }
+body.dl .pl-page:not(.dl-v3):not(.pl-hub) { max-width: none; }

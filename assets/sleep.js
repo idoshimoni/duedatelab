@@ -29,9 +29,9 @@
     errMsg.textContent = '';
     var unit = form.elements['unit'].value;
     var val = parseFloat(form.elements['age'].value);
-    if (!val && val !== 0) { errMsg.textContent = 'Enter your child\u2019s age.'; return; }
+    if (!val && val !== 0) { errMsg.setAttribute('data-field', 'age'); errMsg.textContent = 'Enter your child\u2019s age.'; return; }
     var months = unit === 'years' ? val * 12 : val;
-    if (months < 0 || months > 216) { errMsg.textContent = 'Age must be between 0 months and 18 years.'; return; }
+    if (months < 0 || months > 216) { errMsg.setAttribute('data-field', 'age'); errMsg.textContent = 'Age must be between 0 months and 18 years.'; return; }
     var b = bucketFor(months);
     if (!b) { errMsg.textContent = 'Couldn\u2019t find a match for that age.'; return; }
 

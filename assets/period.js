@@ -240,12 +240,12 @@
 
     var lmpVal = form.elements['lmp'].value;
     if (!lmpVal) {
-      errMsg.textContent = 'Pick the first day of your last period.';
+      errMsg.setAttribute('data-field', 'lmp'); errMsg.textContent = 'Pick the first day of your last period.';
       return;
     }
     var cycle = Number(form.elements['cycle'].value);
     if (!(cycle % 1 === 0 && cycle >= 21 && cycle <= 45)) {
-      errMsg.textContent = 'Cycle length should be a whole number between 21 and 45 days.';
+      errMsg.setAttribute('data-field', 'cycle'); errMsg.textContent = 'Cycle length should be a whole number between 21 and 45 days.';
       return;
     }
     var periodLen = parseInt(form.elements['period'].value, 10);
@@ -255,12 +255,12 @@
 
     var lmp = new Date(lmpVal + 'T00:00:00');
     if (isNaN(lmp)) {
-      errMsg.textContent = 'Couldn’t read that date. Please re-enter.';
+      errMsg.setAttribute('data-field', 'lmp'); errMsg.textContent = 'Couldn’t read that date. Please re-enter.';
       return;
     }
     var today0 = new Date(); today0.setHours(0, 0, 0, 0);
     if (lmp > today0) {
-      errMsg.textContent = 'That date is in the future. Please enter the first day of your last period.';
+      errMsg.setAttribute('data-field', 'lmp'); errMsg.textContent = 'That date is in the future. Please enter the first day of your last period.';
       return;
     }
 

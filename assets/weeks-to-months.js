@@ -176,22 +176,22 @@
     var w = parseInt(weeksField.value, 10);
     var d = parseInt(daysField.value, 10);
     if (isNaN(d)) d = 0;
-    if (isNaN(w)) return { error: 'Please enter the number of weeks pregnant (1 to 42).' };
-    if (w < MIN_WEEK || w > MAX_WEEK) return { error: 'Weeks must be between 1 and 42.' };
-    if (d < 0 || d > 6) return { error: 'Days must be between 0 and 6.' };
+    if (isNaN(w)) return { error: 'Please enter the number of weeks pregnant (1 to 42).', field: weeksField };
+    if (w < MIN_WEEK || w > MAX_WEEK) return { error: 'Weeks must be between 1 and 42.', field: weeksField };
+    if (d < 0 || d > 6) return { error: 'Days must be between 0 and 6.', field: daysField };
     return { weeks: w, days: d };
   }
 
   function readMonthsInput() {
     var m = parseFloat(fwmField.value);
-    if (isNaN(m)) return { error: 'Please enter the number of four-week pregnancy months (0.25 to 10.5).' };
-    if (m < MIN_FWM || m > MAX_FWM) return { error: 'Four-week pregnancy months must be between 0.25 and 10.5.' };
+    if (isNaN(m)) return { error: 'Please enter the number of four-week pregnancy months (0.25 to 10.5).', field: fwmField };
+    if (m < MIN_FWM || m > MAX_FWM) return { error: 'Four-week pregnancy months must be between 0.25 and 10.5.', field: fwmField };
     return { fwm: m };
   }
 
   /* --- Render --- */
-  function showError(msg) {
-    if (errEl) errEl.textContent = msg;
+  function showError(msg, field) {
+    if (errEl) { if (field && field.name) errEl.setAttribute('data-field', field.name); errEl.textContent = msg; }
   }
   function clearError() {
     if (errEl) errEl.textContent = '';
@@ -249,7 +249,7 @@
     var mode = currentMode();
     if (mode === 'weeks') {
       var inputW = readWeeksInput();
-      if (inputW.error) { showError(inputW.error); return; }
+      if (inputW.error) { showError(inputW.error, inputW.field); return; }
       clearError();
       track('calculator_submit');
       var calcW = computeFromWeeks(inputW.weeks, inputW.days);
@@ -257,7 +257,7 @@
       showResult();
     } else {
       var inputM = readMonthsInput();
-      if (inputM.error) { showError(inputM.error); return; }
+      if (inputM.error) { showError(inputM.error, inputM.field); return; }
       clearError();
       track('calculator_submit');
       var calcM = computeFromMonths(inputM.fwm);

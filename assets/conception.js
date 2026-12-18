@@ -220,18 +220,21 @@
 
     if (mode === 'lmp') {
       var lmpVal = form.elements['lmp'].value;
-      if (!lmpVal) { errMsg.textContent = 'Pick the first day of your last period.'; return; }
+      if (!lmpVal) { errMsg.setAttribute('data-field', 'lmp'); errMsg.textContent = 'Pick the first day of your last period.'; return; }
       lmp = new Date(lmpVal + 'T00:00:00');
       cycle = Number(form.elements['cycle'].value);
-      if (!(cycle % 1 === 0 && cycle >= 21 && cycle <= 45)) { errMsg.textContent = 'Cycle length should be a whole number between 21 and 45 days.'; return; }
+      if (!(cycle % 1 === 0 && cycle >= 21 && cycle <= 45)) { errMsg.setAttribute('data-field', 'cycle'); errMsg.textContent = 'Cycle length should be a whole number between 21 and 45 days.'; return; }
       conception = PL.addDays(lmp, 14 + (cycle - 28));
       dueDate = PL.addDays(lmp, 280 + (cycle - 28));
     } else if (mode === 'us') {
       var usVal = form.elements['usdate'].value;
-      var gw = parseInt(form.elements['usweeks'].value, 10);
-      var gd = parseInt(form.elements['usdays'].value, 10) || 0;
-      if (!usVal) { errMsg.textContent = 'Pick the ultrasound date.'; return; }
-      if (!(gw >= 4 && gw <= 42)) { errMsg.textContent = 'Gestational weeks must be 4–42.'; return; }
+      /* Strict whole numbers: weeks 4 to 42, extra days 0 to 6. Only a blank
+         days field defaults to zero. Nothing is calculated from a bad value. */
+      var gwRaw = form.elements['usweeks'].value.trim(), gdRaw = form.elements['usdays'].value.trim();
+      var gw = Number(gwRaw), gd = gdRaw === '' ? 0 : Number(gdRaw);
+      if (!usVal) { errMsg.setAttribute('data-field', 'usdate'); errMsg.textContent = 'Pick the ultrasound date.'; return; }
+      if (gwRaw === '' || gw % 1 !== 0 || gw < 4 || gw > 42) { errMsg.setAttribute('data-field', 'usweeks'); errMsg.textContent = 'Gestational weeks should be a whole number from 4 to 42.'; return; }
+      if (gd % 1 !== 0 || gd < 0 || gd > 6) { errMsg.setAttribute('data-field', 'usdays'); errMsg.textContent = 'Extra days should be a whole number from 0 to 6.'; return; }
       var scanDate = new Date(usVal + 'T00:00:00');
       var gaDays = gw * 7 + gd;
       lmp = PL.addDays(scanDate, -gaDays);
@@ -240,14 +243,14 @@
     } else if (mode === 'ivf') {
       var tVal = form.elements['transfer'].value;
       var embryoAge = parseInt(form.elements['embryo'].value, 10);
-      if (!tVal) { errMsg.textContent = 'Pick the transfer date.'; return; }
+      if (!tVal) { errMsg.setAttribute('data-field', 'transfer'); errMsg.textContent = 'Pick the transfer date.'; return; }
       var transfer = new Date(tVal + 'T00:00:00');
       conception = PL.addDays(transfer, -embryoAge);
       dueDate = PL.addDays(conception, 266);
       lmp = PL.addDays(conception, -14);
     } else if (mode === 'birth') {
       var bVal = form.elements['birth'].value;
-      if (!bVal) { errMsg.textContent = 'Pick your child’s birth date.'; return; }
+      if (!bVal) { errMsg.setAttribute('data-field', 'birth'); errMsg.textContent = 'Pick your child’s birth date.'; return; }
       var birth = new Date(bVal + 'T00:00:00');
       conception = PL.addDays(birth, -266);
       lmp = PL.addDays(conception, -14);

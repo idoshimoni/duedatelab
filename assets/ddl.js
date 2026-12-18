@@ -29,7 +29,7 @@
     [p + '-result', p + '-visual', p + '-next-steps'].forEach(function (id) {
       var el = document.getElementById(id); if (el) el.classList.add('hidden');
     });
-    if (err) err.textContent = '';
+    if (err) { err.textContent = ''; err.removeAttribute('data-field'); }
     form.querySelectorAll('[aria-invalid]').forEach(function (i) { i.removeAttribute('aria-invalid'); });
   }
   form.addEventListener('input', clear);
@@ -39,20 +39,14 @@
     form.querySelectorAll('input, select').forEach(function (i) {
       if (i.type !== 'radio' && i.type !== 'checkbox') i.setAttribute('aria-describedby', ((i.getAttribute('aria-describedby') || '') + ' ' + err.id).trim());
     });
+    form.addEventListener('submit', function () { err.removeAttribute('data-field'); }, true);
     form.addEventListener('submit', function () {
       setTimeout(function () {
-        var msg = (err.textContent || '').toLowerCase();
-        if (!msg) return;
-        var fields = [].slice.call(form.querySelectorAll('input:not([type=radio]):not([type=checkbox]), select')).filter(function (i) { return i.offsetParent !== null; });
-        var target = null;
-        fields.forEach(function (i) { if (!target && i.value === '') target = i; });
-        if (!target) fields.forEach(function (i) {
-          var lab = form.querySelector('label[for="' + i.id + '"]');
-          var word = lab ? lab.textContent.toLowerCase().split(/[\s(]/)[0] : '';
-          if (!target && word && msg.indexOf(word) !== -1) target = i;
-        });
-        target = target || fields[0];
-        if (target) { target.setAttribute('aria-invalid', 'true'); target.focus(); }
+        /* Each validation branch names the field at fault. No guessing. */
+        var name = err.textContent ? err.getAttribute('data-field') : null;
+        var target = name ? form.elements[name] : null;
+        if (target && target.length && !target.tagName) target = target[0];
+        if (target && target.focus) { target.setAttribute('aria-invalid', 'true'); target.focus(); }
       }, 0);
     });
   }

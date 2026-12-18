@@ -73,7 +73,7 @@ def url_path(rel):
 
 HEAD_ASSETS = ('<link rel="preload" href="/assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>'
                '\n<link rel="stylesheet" href="/assets/styles.css?v=38">'
-               '\n<link rel="stylesheet" href="/assets/ddl.css?v=7">')
+               '\n<link rel="stylesheet" href="/assets/ddl.css?v=8">')
 
 
 def apply_chrome(rel, html):
@@ -112,7 +112,7 @@ def apply_chrome(rel, html):
     if 'id="main"' not in html:
         html = re.sub(r"<main\b", '<main id="main"', html, count=1)
     if "/assets/ddl.js" not in html:
-        html = html.replace("</body>", '<script src="/assets/ddl.js?v=3" defer></script>\n</body>', 1)
+        html = html.replace("</body>", '<script src="/assets/ddl.js?v=4" defer></script>\n</body>', 1)
     return html, True
 
 
@@ -200,6 +200,16 @@ def main():
         else:
             old = set((inv_old or "").split()); new = set(inv_now.split())
             problems.append("sitemap inventory changed: +%s -%s (re-run with --accept-inventory if intended)" % (sorted(new - old)[:5], sorted(old - new)[:5]))
+    # Stylesheets must parse: a stray brace silently drops the rule after it (brace balance).
+    for css in ("assets/ddl.css", "assets/styles.css"):
+        txt = re.sub(r"/\*.*?\*/", "", open(os.path.join(ROOT, css)).read(), flags=re.S)
+        depth = 0
+        for ln, line in enumerate(txt.split("\n"), 1):
+            depth += line.count("{") - line.count("}")
+            if depth < 0:
+                problems.append("unmatched } in %s near line %d" % (css, ln)); break
+        if depth > 0:
+            problems.append("unclosed { in %s" % css)
     # Every page must carry a canonical, and every local script must exist.
     for rel in pages():
         html = read(rel)

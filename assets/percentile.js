@@ -108,9 +108,9 @@
     var sex = form.elements['sex'].value;
     var ageUnit = form.elements['age-unit'] ? form.elements['age-unit'].value : 'months';
     var ageVal = parseFloat(form.elements['age'].value);
-    if (!(ageVal >= 0)) { errMsg.textContent = 'Enter your child\u2019s age.'; return; }
+    if (!(ageVal >= 0)) { errMsg.setAttribute('data-field', 'age'); errMsg.textContent = 'Enter your child\u2019s age.'; return; }
     var ageM = ageUnit === 'years' ? ageVal * 12 : ageVal;
-    if (ageM > 60) { errMsg.textContent = 'This tool uses WHO standards for ages 0\u20135 years (0\u201360 months).'; return; }
+    if (ageM > 60) { errMsg.setAttribute('data-field', 'age'); errMsg.textContent = 'This tool uses WHO standards for ages 0\u20135 years (0\u201360 months).'; return; }
     var weightKg, heightCm;
     if (currentUnit === 'metric') {
       weightKg = parseFloat(form.elements['weight-kg'].value);
@@ -121,8 +121,8 @@
       weightKg = (lb + oz/16) * 0.453592;
       heightCm = parseFloat(form.elements['height-in'].value) * 2.54;
     }
-    if (!(weightKg > 0)) { errMsg.textContent = 'Weight looks off.'; return; }
-    if (!(heightCm > 0)) { errMsg.textContent = 'Length/height looks off.'; return; }
+    if (!(weightKg > 0)) { errMsg.setAttribute('data-field', currentUnit === 'metric' ? 'weight-kg' : 'weight-lb'); errMsg.textContent = 'Weight looks off.'; return; }
+    if (!(heightCm > 0)) { errMsg.setAttribute('data-field', currentUnit === 'metric' ? 'height-cm' : 'height-in'); errMsg.textContent = 'Length/height looks off.'; return; }
 
     var w = lookup(sex==='boy'?W_BOY:W_GIRL, ageM);
     var h = lookup(sex==='boy'?H_BOY:H_GIRL, ageM);

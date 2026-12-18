@@ -52,7 +52,7 @@ FOOT = '''
 <script src="/assets/app.js?v=22"></script>
 <script src="/assets/pregnancy-core.js?v=1"></script>
 <script src="/assets/calendar.js?v=2"></script>
-<script src="/assets/ddl.js?v=3" defer></script>
+<script src="/assets/ddl.js?v=4" defer></script>
 </body>
 </html>
 '''
