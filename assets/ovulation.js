@@ -240,9 +240,9 @@
       } else if (dToOv > 0) {
         badge = 'You are in your estimated fertile window';
       } else if (dToOv === 0) {
-        badge = 'Estimated ovulation day — peak of the window';
+        badge = 'Estimated ovulation day, peak of the window';
       } else {
-        badge = 'This window has passed — the next is estimated around ' + PL.shortDate(PL.addDays(fertileStart, cycle));
+        badge = 'This window has passed, the next is estimated around ' + PL.shortDate(PL.addDays(fertileStart, cycle));
       }
       milestoneEl.textContent = badge;
       milestoneEl.classList.toggle('hidden', !badge);

@@ -203,7 +203,7 @@
         '<tr><td>Period</td><td>1–5</td><td>' + PL.shortDate(lmp) + ' – ' + PL.shortDate(PL.addDays(lmp, 4)) + '</td></tr>' +
         '<tr><td>Estimated conception window</td><td>' + windowStartDay + '–' + windowEndDay + '</td><td>' + PL.shortDate(fertileStart) + ' – ' + PL.shortDate(fertileEnd) + '</td></tr>' +
         '<tr><td>Most likely conception day</td><td>' + peakDay + '</td><td>' + PL.shortDate(conception) + '</td></tr>' +
-        '<tr><td>Related due date (estimate)</td><td>—</td><td>' + PL.shortDate(dueDate) + '</td></tr>';
+        '<tr><td>Related due date (estimate)</td><td>, </td><td>' + PL.shortDate(dueDate) + '</td></tr>';
     }
     var caption = document.getElementById('con-fallback-caption');
     if (caption) caption.textContent = 'Estimated conception window for a ' + cycle + '-day cycle starting ' + PL.shortDate(lmp);

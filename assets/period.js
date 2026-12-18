@@ -299,11 +299,11 @@
       var badge = '';
       if (dayToday >= 1 && dayToday <= cycle) {
         if (daysToNext <= 1) badge = 'Your next period may start any day now';
-        else if (dayToday >= fertileStartDay && dayToday <= fertileEndDay) badge = 'Day ' + dayToday + ' of your cycle — in your estimated fertile window';
-        else if (dayToday <= periodLen) badge = 'Day ' + dayToday + ' of your cycle — period days';
-        else badge = 'Day ' + dayToday + ' of your cycle — next period in ' + daysToNext + ' days';
+        else if (dayToday >= fertileStartDay && dayToday <= fertileEndDay) badge = 'Day ' + dayToday + ' of your cycle, in your estimated fertile window';
+        else if (dayToday <= periodLen) badge = 'Day ' + dayToday + ' of your cycle, period days';
+        else badge = 'Day ' + dayToday + ' of your cycle, next period in ' + daysToNext + ' days';
       } else if (dayToday > cycle) {
-        badge = 'This cycle estimate has passed — cycles vary, so recalculate with your latest period';
+        badge = 'This cycle estimate has passed, cycles vary, so recalculate with your latest period';
       }
       milestoneEl.textContent = badge;
       milestoneEl.classList.toggle('hidden', !badge);

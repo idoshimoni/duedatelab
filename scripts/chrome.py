@@ -8,6 +8,8 @@ can replace it reliably:
 
 CALCULATORS = [
     ("/", "Due Date Calculator", "From last period, conception or a known date"),
+    ("/pregnancy/calendar/", "Pregnancy Calendar", "All 40 weeks with your dates, to print or export"),
+    ("/pregnancy/date-calculator/", "Pregnancy Date Calculator", "Week to date, and date to week"),
     ("/pregnancy/weeks-to-months/", "Weeks to Months", "How many months is each pregnancy week"),
     ("/conception-calculator", "Conception Calculator", "Estimate when conception happened"),
     ("/ovulation-calculator", "Ovulation Calculator", "Estimated fertile window"),
@@ -24,6 +26,8 @@ PRIMARY = [
 FOOTER = [
     ("Calculators", [
         ("/", "Due Date Calculator"),
+        ("/pregnancy/calendar/", "Pregnancy Calendar"),
+        ("/pregnancy/date-calculator/", "Pregnancy Date Calculator"),
         ("/pregnancy/weeks-to-months/", "Weeks to Months"),
         ("/conception-calculator", "Conception Calculator"),
         ("/ovulation-calculator", "Ovulation Calculator"),

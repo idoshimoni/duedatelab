@@ -148,9 +148,10 @@ MAIN = '''<main id="main" class="dl-main">
   <div class="dl-wrap dl-split">
     <h2 class="dl-h2" id="tools-h">More date tools</h2>
     <ul class="dl-rows">
+      <li><a href="/pregnancy/calendar/"><b>Pregnancy calendar</b><span>All 42 weeks with your dates. Print it, or add the key dates to your own calendar.</span></a></li>
+      <li><a href="/pregnancy/date-calculator/"><b>Pregnancy date calculator</b><span>What date will I be 20 weeks? How far along on a given day?</span></a></li>
       <li><a href="/pregnancy/weeks-to-months/"><b>Weeks to months</b><span>How many months is 20 weeks? A converter and a full week 1 to 42 chart.</span></a></li>
       <li><a href="/conception-calculator"><b>Conception date</b><span>Work back from a due date or last period to when conception likely happened.</span></a></li>
-      <li><a href="/ovulation-calculator"><b>Ovulation</b><span>Your estimated fertile window from your last period and cycle length.</span></a></li>
       <li class="dl-rows-all"><a href="/calculators/"><b>All calculators</b></a></li>
     </ul>
   </div>

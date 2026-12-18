@@ -3,9 +3,9 @@
    1. "Your week" banner, only when the reader opted in to saving
       their dates in the Due Date Calculator. Includes a visible
       "Forget" control that clears the record.
-   2. Midwife-questions checklist — tick state persists per week in
+   2. Midwife-questions checklist, tick state persists per week in
       this browser's local storage (disclosed on the privacy page).
-   3. Week navigator — highlights the current page's week (set
+   3. Week navigator, highlights the current page's week (set
       server-side via aria-current; JS only scrolls it into view).
    All storage access is wrapped in try/catch: private-mode failures
    degrade silently to a static page. */
